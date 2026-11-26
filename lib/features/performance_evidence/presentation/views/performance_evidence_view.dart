@@ -124,7 +124,7 @@ class PerformanceEvidenceView extends HookConsumerWidget {
             Expanded(
               child: TextField(
                 controller: controller,
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
                 onChanged: (value) {
                   ref
                       .read(performanceEvidenceSearchQueryProvider.notifier)
@@ -135,8 +135,12 @@ class PerformanceEvidenceView extends HookConsumerWidget {
                 },
                 decoration: const InputDecoration(
                   hintText: 'بحث',
-                  border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(vertical: 14),
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
                 ),
               ),
             ),

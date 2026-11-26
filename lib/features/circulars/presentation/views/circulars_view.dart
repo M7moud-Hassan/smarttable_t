@@ -171,7 +171,7 @@ class _CircularItemCardState extends ConsumerState<_CircularItemCard> {
                       elevation: 0,
                       backgroundColor: AppColors.primaryColor,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: const Color(0xFFE8F5EC),
+                      disabledBackgroundColor: AppColors.successSurface,
                       disabledForegroundColor: const Color(0xFF27834D),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       shape: RoundedRectangleBorder(

@@ -85,7 +85,14 @@ class TeacherToolsView extends StatelessWidget {
           const SizedBox(height: 14),
           LayoutBuilder(
             builder: (context, constraints) {
-              final columns = constraints.maxWidth >= 650 ? 4 : 2;
+              final columns = constraints.maxWidth >= 840
+                  ? 4
+                  : constraints.maxWidth >= 600
+                      ? 3
+                      : constraints.maxWidth >= 300
+                          ? 2
+                          : 1;
+              final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -94,7 +101,7 @@ class TeacherToolsView extends StatelessWidget {
                   crossAxisCount: columns,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  mainAxisExtent: 154,
+                  mainAxisExtent: 180 * (textScale > 1 ? textScale : 1),
                 ),
                 itemBuilder: (_, index) => _TeacherToolCard(
                   definition: tools[index],
@@ -106,7 +113,7 @@ class TeacherToolsView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8F8F8),
+              color: AppColors.surfaceMuted,
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Row(
@@ -122,7 +129,7 @@ class TeacherToolsView extends StatelessWidget {
                   child: Text(
                     'السؤال السريع والاختيار العشوائي يعرضان الطلاب الحاضرين فقط. إذا لم يُسجّل الحضور بعد، تظهر قائمة الفصل كاملة.',
                     style: TextStyle(
-                      color: Color(0xFF626262),
+                      color: AppColors.textSecondary,
                       fontSize: 13,
                       height: 1.45,
                     ),

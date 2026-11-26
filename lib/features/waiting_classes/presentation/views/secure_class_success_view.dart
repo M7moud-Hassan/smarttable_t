@@ -35,7 +35,7 @@ class _SecureClassSuccessViewState extends State<SecureClassSuccessView> {
                     width: 140,
                     height: 140,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFE0F7F6), // Soft outer circle
+                      color: AppColors.primarySurfaceStrong, // Soft outer circle
                       shape: BoxShape.circle,
                     ),
                   ),

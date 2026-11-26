@@ -47,7 +47,6 @@ class ConfirmDialogWidget extends StatelessWidget {
             onPressed: () => context.pop(),
             child: Text(
               context.locale.no,
-              style: const TextStyle(color: Colors.grey),
             ),
           ),
           const SizedBox(

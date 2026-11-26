@@ -8,7 +8,7 @@ import '../../../../core/constants/constants.dart';
 
 void showLessonDetailsBottomSheet(
     BuildContext context, WidgetRef ref, LessonModel lesson, String teacherName,
-    {String? teacherImageUrl}) {
+    {String? teacherImageUrl, VoidCallback? onRecordAchievement}) {
   final daysAsync = ref.read(daysProvider);
   final String dayName = daysAsync.maybeWhen(
         data: (days) => days
@@ -48,7 +48,7 @@ void showLessonDetailsBottomSheet(
                 alignment: Alignment.center,
                 children: [
                   Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       lesson.isWaitingSlot
                           ? "تفاصيل حصة الانتظار"
@@ -61,7 +61,7 @@ void showLessonDetailsBottomSheet(
                     ),
                   ),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: GestureDetector(
                       onTap: () => Navigator.pop(context),
                       child: Container(
@@ -193,6 +193,19 @@ void showLessonDetailsBottomSheet(
                 ),
               ),
               const SizedBox(height: 40),
+              if (onRecordAchievement != null) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      onRecordAchievement();
+                    },
+                    child: const Text('ما تم إنجازه'),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
               // Bottom Buttons
               if (lesson.canBeSecured) ...[
                 SizedBox(
@@ -240,9 +253,10 @@ void showLessonDetailsBottomSheet(
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: lesson.canBeSecured
-                        ? Colors.grey[200]
-                        : AppColors.primaryColor,
+                    backgroundColor:
+                        lesson.canBeSecured || onRecordAchievement != null
+                            ? Colors.grey[200]
+                            : AppColors.primaryColor,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18),
@@ -251,7 +265,7 @@ void showLessonDetailsBottomSheet(
                   child: Text(
                     "حسناً",
                     style: TextStyle(
-                      color: lesson.canBeSecured
+                      color: lesson.canBeSecured || onRecordAchievement != null
                           ? AppColors.secondryColor
                           : Colors.white,
                       fontSize: 22,

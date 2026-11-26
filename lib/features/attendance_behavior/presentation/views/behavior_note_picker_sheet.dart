@@ -57,7 +57,7 @@ class _BehaviorNotePickerSheetState extends State<_BehaviorNotePickerSheet> {
               width: 48,
               height: 5,
               decoration: BoxDecoration(
-                color: const Color(0xFFD9D9D9),
+                color: AppColors.border,
                 borderRadius: BorderRadius.circular(5),
               ),
             ),
@@ -82,7 +82,7 @@ class _BehaviorNotePickerSheetState extends State<_BehaviorNotePickerSheet> {
                       const Text(
                         'اختر الملاحظة التي تريد منحها',
                         style: TextStyle(
-                          color: Color(0xFF777777),
+                          color: AppColors.textMuted,
                           fontSize: 12,
                         ),
                       ),
@@ -101,7 +101,7 @@ class _BehaviorNotePickerSheetState extends State<_BehaviorNotePickerSheet> {
               height: 48,
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: const Color(0xFFF3F3F3),
+                color: AppColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Row(

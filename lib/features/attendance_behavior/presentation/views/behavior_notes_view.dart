@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
@@ -98,7 +99,7 @@ class _BehaviorNoteCard extends StatelessWidget {
               width: 58,
               height: 58,
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF8ED),
+                color: AppColors.warningSurface,
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Icon(

@@ -53,7 +53,7 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFDCE8EB)),
+        border: Border.all(color: AppColors.border),
       ),
       child: Material(
         color: Colors.transparent,
@@ -74,7 +74,7 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
                     Container(
                       padding: const EdgeInsets.all(9),
                       decoration: BoxDecoration(
-                          color: const Color(0xFFE9F5F5),
+                          color: AppColors.primarySurfaceStrong,
                           borderRadius: BorderRadius.circular(12)),
                       child: const Icon(Icons.event_note_outlined,
                           color: AppColors.secondryColor, size: 21),
@@ -113,7 +113,7 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
               firstChild: const SizedBox(height: 0, width: double.infinity),
               secondChild: Column(
                 children: [
-                  const Divider(color: Color(0xFFE4EDEF), height: 1),
+                  const Divider(color: AppColors.border, height: 1),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
                     child: Column(children: [
@@ -190,10 +190,10 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
         child: LayoutBuilder(builder: (context, constraints) {
           final label = Text(title,
               style: const TextStyle(
-                  color: Color(0xFF71858B), fontSize: 12, height: 1.6));
+                  color: AppColors.textMuted, fontSize: 12, height: 1.6));
           final content = Text(value.trim().isEmpty ? '—' : value,
               style: const TextStyle(
-                  color: Color(0xFF263E46),
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                   height: 1.6));
@@ -215,7 +215,7 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
         margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-            color: const Color(0xFFECF7F6),
+            color: AppColors.primarySurface,
             borderRadius: BorderRadius.circular(14)),
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -236,7 +236,7 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
                         fontSize: 26,
                         height: 1.2,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF263E46))),
+                        color: AppColors.textPrimary)),
                 Directionality(
                     textDirection: TextDirection.ltr,
                     child: Row(
@@ -252,7 +252,7 @@ class _ClassVisitCardState extends State<_ClassVisitCard> {
                                       : Icons.star_border_rounded;
                           return Icon(icon,
                               color: icon == Icons.star_border_rounded
-                                  ? const Color(0xFFCCDADD)
+                                  ? AppColors.border
                                   : const Color(0xFFD5A340),
                               size: 23);
                         }))),
@@ -275,9 +275,9 @@ class _EvaluationDetails extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 14),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                  color: const Color(0xFFF3FAFA),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFDCEDEE))),
+                  border: Border.all(color: AppColors.border)),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -315,7 +315,7 @@ class _EvaluationDetails extends StatelessWidget {
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold)),
                               ])),
-                    const Divider(color: Color(0xFFDCEDEE)),
+                    const Divider(color: AppColors.border),
                     _note('ملاحظات المحور', section.note),
                   ]),
             ),
@@ -324,7 +324,7 @@ class _EvaluationDetails extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                    color: const Color(0xFFF7F9FA),
+                    color: AppColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(12)),
                 child: _note(note.key, note.value)),
         ]),

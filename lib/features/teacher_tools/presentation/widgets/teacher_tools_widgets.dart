@@ -1,3 +1,5 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
+import 'package:smart_table_app/core/widgets/app_feature_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
@@ -7,46 +9,14 @@ const Color teacherToolsGreen = Color(0xFF2FAE63);
 const Color teacherToolsAmber = Color(0xFFF2A51A);
 const Color teacherToolsRed = Color(0xFFE65353);
 const Color teacherToolsBlue = Color(0xFF5178D7);
-const Color teacherToolsSurface = Color(0xFFF5FAFA);
+const Color teacherToolsSurface = AppColors.surfaceMuted;
 
-class TeacherToolsAppBar extends StatelessWidget
-    implements PreferredSizeWidget {
+class TeacherToolsAppBar extends AppFeatureAppBar {
   const TeacherToolsAppBar({
     super.key,
-    required this.title,
-    this.action,
+    required super.title,
+    super.action,
   });
-
-  final String title;
-  final Widget? action;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      centerTitle: true,
-      title: Text(
-        title,
-        style: const TextStyle(
-          color: AppColors.secondryColor,
-          fontSize: 22,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      actions: action == null
-          ? null
-          : [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 12),
-                child: action,
-              ),
-            ],
-    );
-  }
 }
 
 class TeacherToolsContextCard extends StatelessWidget {
@@ -66,7 +36,7 @@ class TeacherToolsContextCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(compact ? 12 : 16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FCFC),
+        color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: AppColors.primaryColor.withValues(alpha: .22),
@@ -165,7 +135,7 @@ class _ContextValue extends StatelessWidget {
         const SizedBox(height: 3),
         Text(
           label,
-          style: const TextStyle(color: Color(0xFF747474), fontSize: 11),
+          style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
         ),
         Text(
           value.isEmpty ? '—' : value,
@@ -206,7 +176,7 @@ class PresentStudentsNotice extends StatelessWidget {
             child: Text(
               '$count طالبًا حاضرًا متاحون للاختيار',
               style: const TextStyle(
-                color: Color(0xFF267E4B),
+                color: AppColors.success,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
@@ -249,7 +219,7 @@ class TeacherToolSectionTitle extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             subtitle!,
-            style: const TextStyle(color: Color(0xFF777777), fontSize: 13),
+            style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
           ),
         ],
       ],
@@ -275,9 +245,9 @@ class TeacherToolsPrimaryButton extends StatelessWidget {
       label,
       style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
     );
-    return SizedBox(
+    return Container(
       width: double.infinity,
-      height: 54,
+      constraints: const BoxConstraints(minHeight: 54),
       child: icon == null
           ? ElevatedButton(onPressed: onPressed, child: labelWidget)
           : ElevatedButton.icon(
@@ -305,7 +275,7 @@ class TeacherToolsStudentAvatar extends StatelessWidget {
     final initials = parts.map((part) => part.characters.first).join();
     return CircleAvatar(
       radius: radius,
-      backgroundColor: const Color(0xFFE4F7F7),
+      backgroundColor: AppColors.primarySurfaceStrong,
       child: Text(
         initials,
         style: TextStyle(
@@ -319,14 +289,7 @@ class TeacherToolsStudentAvatar extends StatelessWidget {
 }
 
 void showTeacherToolsPreviewMessage(BuildContext context) {
-  ScaffoldMessenger.of(context)
-    ..clearSnackBars()
-    ..showSnackBar(
-      const SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text('واجهة تجريبية جاهزة للربط — لم يتم إرسال بيانات'),
-      ),
-    );
+  context.showSnackbarInfo('واجهة تجريبية جاهزة للربط — لم يتم إرسال بيانات');
 }
 
 class TeacherToolsLoadError extends StatelessWidget {

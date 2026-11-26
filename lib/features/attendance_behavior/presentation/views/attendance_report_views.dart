@@ -188,7 +188,7 @@ class _DonutMetric extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F1F1),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -204,7 +204,7 @@ class _DonutMetric extends StatelessWidget {
                     value: value,
                     strokeWidth: 8,
                     strokeCap: StrokeCap.round,
-                    backgroundColor: const Color(0xFFE8E3E3),
+                    backgroundColor: AppColors.border,
                     color: color,
                   ),
                 ),
@@ -240,7 +240,7 @@ class _AttendanceClassReportCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F1F1),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -256,7 +256,7 @@ class _AttendanceClassReportCard extends StatelessWidget {
             child: SizedBox(
               height: 14,
               child: segments.isEmpty
-                  ? const ColoredBox(color: Color(0xFFD7D7D7))
+                  ? const ColoredBox(color: AppColors.border)
                   : Row(
                       children: segments
                           .map(

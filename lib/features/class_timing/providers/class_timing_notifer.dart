@@ -48,27 +48,33 @@ final classTimingMangeProvider =
 final classTimingProvider =
     FutureProvider.autoDispose<ClassesTimingSettings>((ref) async {
   final prefs = ref.read(sharedPreferencesProvider);
-  final localHashed =
-      prefs.getString(SharedPreferenceKeys.classTimingHashed.name);
+  final scheduleKey = SharedPreferenceKeys.classTimingHashed.name;
   final data = await ref.read(classTimingRepoProvider).getClassTiming();
-  if (localHashed == null || localHashed != data.hashed) {
-    prefs.setString(SharedPreferenceKeys.classTimingHashed.name, data.hashed);
-    await ref.read(classScedulingProvider).clearAllReminders();
+  final scheduleVersion = 'v2:${data.enableClassesNotifications}:'
+      '${data.classesNotificationsMinutesBefore}:${data.hashed}';
+  if (prefs.getString(scheduleKey) == scheduleVersion) return data;
+
+  final scheduler = ref.read(classScedulingProvider);
+  // Invalidate the saved schedule before changing any pending notifications.
+  await prefs.remove(scheduleKey);
+  await scheduler.clearAllReminders();
+  if (data.enableClassesNotifications) {
     for (var i = 0; i < data.classesTiming.length; i++) {
       final element = data.classesTiming[i];
-      final int weekday = getWeekdayNumber(element.dayen.toLowerCase())!;
+      final int weekday = getWeekdayNumber(element.dayen.toLowerCase());
       final TimeOfDay time = parseTimeOfDay(element.startTime);
 
-      ref.read(classScedulingProvider).addClassReminder(
-            id: i + 1,
-            dayOfWeek: weekday,
-            time: time,
-            className: element.cellNumberText,
-            desc: element.cellText,
-            reminderMinutesBefore: data.classesNotificationsMinutesBefore,
-          );
+      await scheduler.addClassReminder(
+        id: i + 1000,
+        dayOfWeek: weekday,
+        time: time,
+        className: element.cellNumberText,
+        desc: element.cellText,
+        reminderMinutesBefore: data.classesNotificationsMinutesBefore,
+      );
     }
   }
+  await prefs.setString(scheduleKey, scheduleVersion);
 
   return data;
 });

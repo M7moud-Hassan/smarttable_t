@@ -1033,6 +1033,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to open the app store. Please try again.'**
   String get unableToOpenStore;
+
+  /// No description provided for @absenceRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence requests'**
+  String get absenceRequests;
+
+  /// No description provided for @absenceRequestDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence request details'**
+  String get absenceRequestDetails;
+
+  /// No description provided for @newAbsenceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New absence request'**
+  String get newAbsenceRequest;
+
+  /// No description provided for @editAbsenceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit request'**
+  String get editAbsenceRequest;
+
+  /// No description provided for @cancelAbsenceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get cancelAbsenceRequest;
+
+  /// No description provided for @confirmCancelAbsenceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this absence request?'**
+  String get confirmCancelAbsenceRequest;
+
+  /// No description provided for @absenceRequestSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence request submitted'**
+  String get absenceRequestSubmitted;
+
+  /// No description provided for @absenceRequestUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence request updated'**
+  String get absenceRequestUpdated;
+
+  /// No description provided for @absenceRequestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence request cancelled'**
+  String get absenceRequestCancelled;
+
+  /// No description provided for @absenceRequestChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has changed. Its latest status has been refreshed.'**
+  String get absenceRequestChanged;
+
+  /// No description provided for @absenceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence type'**
+  String get absenceType;
+
+  /// No description provided for @selectAbsenceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an absence type'**
+  String get selectAbsenceType;
+
+  /// No description provided for @absenceReasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get absenceReasonOptional;
+
+  /// No description provided for @absenceReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get absenceReason;
+
+  /// No description provided for @absenceManagerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager’s note'**
+  String get absenceManagerNote;
+
+  /// No description provided for @submitAbsenceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit request'**
+  String get submitAbsenceRequest;
+
+  /// No description provided for @saveAbsenceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveAbsenceRequest;
+
+  /// No description provided for @noAbsenceRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No absence requests to show'**
+  String get noAbsenceRequests;
+
+  /// No description provided for @allAbsenceStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All statuses'**
+  String get allAbsenceStatuses;
+
+  /// No description provided for @absenceStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get absenceStatusPending;
+
+  /// No description provided for @absenceStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get absenceStatusApproved;
+
+  /// No description provided for @absenceStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get absenceStatusRejected;
+
+  /// No description provided for @absenceStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get absenceStatusCancelled;
 }
 
 class _AppLocalizationsDelegate

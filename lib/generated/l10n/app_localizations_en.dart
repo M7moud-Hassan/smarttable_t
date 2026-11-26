@@ -499,4 +499,74 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get unableToOpenStore =>
       'Unable to open the app store. Please try again.';
+
+  @override
+  String get absenceRequests => 'Absence requests';
+
+  @override
+  String get absenceRequestDetails => 'Absence request details';
+
+  @override
+  String get newAbsenceRequest => 'New absence request';
+
+  @override
+  String get editAbsenceRequest => 'Edit request';
+
+  @override
+  String get cancelAbsenceRequest => 'Cancel request';
+
+  @override
+  String get confirmCancelAbsenceRequest => 'Cancel this absence request?';
+
+  @override
+  String get absenceRequestSubmitted => 'Absence request submitted';
+
+  @override
+  String get absenceRequestUpdated => 'Absence request updated';
+
+  @override
+  String get absenceRequestCancelled => 'Absence request cancelled';
+
+  @override
+  String get absenceRequestChanged =>
+      'This request has changed. Its latest status has been refreshed.';
+
+  @override
+  String get absenceType => 'Absence type';
+
+  @override
+  String get selectAbsenceType => 'Select an absence type';
+
+  @override
+  String get absenceReasonOptional => 'Reason (optional)';
+
+  @override
+  String get absenceReason => 'Reason';
+
+  @override
+  String get absenceManagerNote => 'Manager’s note';
+
+  @override
+  String get submitAbsenceRequest => 'Submit request';
+
+  @override
+  String get saveAbsenceRequest => 'Save changes';
+
+  @override
+  String get noAbsenceRequests => 'No absence requests to show';
+
+  @override
+  String get allAbsenceStatuses => 'All statuses';
+
+  @override
+  String get absenceStatusPending => 'Pending';
+
+  @override
+  String get absenceStatusApproved => 'Approved';
+
+  @override
+  String get absenceStatusRejected => 'Rejected';
+
+  @override
+  String get absenceStatusCancelled => 'Cancelled';
 }

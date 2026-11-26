@@ -286,7 +286,7 @@ class _DetailsRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: Color(0xFF252525),
+                  color: AppColors.textPrimary,
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
                 ),
@@ -329,7 +329,7 @@ class _ReasonPanel extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              color: Color(0xFF242424),
+              color: AppColors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -338,7 +338,7 @@ class _ReasonPanel extends StatelessWidget {
           Text(
             hint,
             style: const TextStyle(
-              color: Color(0xFF595959),
+              color: AppColors.textSecondary,
               fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
@@ -354,29 +354,9 @@ class _ReasonPanel extends StatelessWidget {
             style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
               hintText: 'اكتب هنا ....',
-              hintStyle: const TextStyle(
-                color: AppColors.textGrayColor,
-                fontSize: 13,
-              ),
               filled: !canReply,
               fillColor: !canReply ? AppColors.grayColor : null,
               counterText: '',
-              contentPadding: const EdgeInsets.all(12),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: AppColors.grayBordredColor),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: AppColors.grayBordredColor),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: AppColors.primaryColor,
-                  width: 1.2,
-                ),
-              ),
             ),
           ),
         ],

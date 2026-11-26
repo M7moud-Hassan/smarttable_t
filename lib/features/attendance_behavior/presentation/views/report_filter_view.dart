@@ -1,9 +1,9 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'dart:io' show File;
 
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/service/download_service.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
@@ -305,14 +305,10 @@ class _ReportFilterViewState extends ConsumerState<ReportFilterView> {
             sharePositionOrigin: sharePositionOrigin,
           );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تم تحميل التقرير بنجاح')),
-      );
+      context.showSnackbarSuccess('تم تحميل التقرير بنجاح');
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     } finally {
       if (mounted) setState(() => _downloading = false);
     }
@@ -352,14 +348,6 @@ class _FilterDropdown extends StatelessWidget {
             menuMaxHeight: 280,
             decoration: InputDecoration(
               helperText: helperText,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-                borderSide: const BorderSide(color: AppColors.primaryColor),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-                borderSide: const BorderSide(color: AppColors.primaryColor),
-              ),
             ),
             items: options
                 .map(

@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
@@ -61,7 +62,6 @@ class _AttendanceBehaviorFilterSheetState
                 menuMaxHeight: 200,
                 decoration: const InputDecoration(
                   labelText: 'الفصل',
-                  border: OutlineInputBorder(),
                 ),
                 items: classes
                     .map(
@@ -85,7 +85,6 @@ class _AttendanceBehaviorFilterSheetState
                 menuMaxHeight: 180,
                 decoration: const InputDecoration(
                   labelText: 'الحصة',
-                  border: OutlineInputBorder(),
                 ),
                 items: sessions
                     .map(
@@ -106,29 +105,25 @@ class _AttendanceBehaviorFilterSheetState
               const SizedBox(height: 20),
               PrimaryActionButton(
                 label: featureState.loading ? 'جارٍ التحميل...' : 'تطبيق',
-                onPressed: _classId == null ||
-                        _session == null ||
-                        featureState.loading
-                    ? null
-                    : () async {
-                        try {
-                          await ref
-                              .read(attendanceBehaviorProvider.notifier)
-                              .changeContext(
-                                classId: _classId!,
-                                session: _session!,
-                                date: _date,
-                              );
-                          if (context.mounted) Navigator.of(context).pop();
-                        } catch (error) {
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(perseveranceErrorMessage(error)),
-                            ),
-                          );
-                        }
-                      },
+                onPressed:
+                    _classId == null || _session == null || featureState.loading
+                        ? null
+                        : () async {
+                            try {
+                              await ref
+                                  .read(attendanceBehaviorProvider.notifier)
+                                  .changeContext(
+                                    classId: _classId!,
+                                    session: _session!,
+                                    date: _date,
+                                  );
+                              if (context.mounted) Navigator.of(context).pop();
+                            } catch (error) {
+                              if (!context.mounted) return;
+                              context.showSnackbarError(
+                                  perseveranceErrorMessage(error));
+                            }
+                          },
               ),
             ],
           ),

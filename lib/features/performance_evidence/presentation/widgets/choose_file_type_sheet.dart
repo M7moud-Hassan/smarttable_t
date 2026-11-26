@@ -30,10 +30,10 @@ class ChooseFileTypeSheet extends StatelessWidget {
                     padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFF1D2951)),
+                      border: Border.all(color: AppColors.secondryColor),
                     ),
                     child: const Icon(Icons.close,
-                        color: Color(0xFF1D2951), size: 20),
+                        color: AppColors.secondryColor, size: 20),
                   ),
                   onPressed: () => Navigator.pop(context),
                 ),
@@ -43,7 +43,7 @@ class ChooseFileTypeSheet extends StatelessWidget {
                       Text(
                         'اختيار مستند',
                         style: TextStyle(
-                          color: Color(0xFF1D2951),
+                          color: AppColors.secondryColor,
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
                         ),
@@ -74,37 +74,37 @@ class ChooseFileTypeSheet extends StatelessWidget {
                   _buildOption(
                     title: 'ملف ورد',
                     icon: Icons.article_outlined,
-                    color: const Color(0xFF44C4C5),
+                    color: AppColors.primaryColor,
                     onTap: () => onTypeSelected('w'),
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider(height: 1, color: Color(0xFF44C4C5)),
+                    child: Divider(height: 1, color: AppColors.primaryColor),
                   ),
                   _buildOption(
                     title: 'ملف Pdf',
                     icon: Icons.picture_as_pdf_outlined,
-                    color: const Color(0xFF44C4C5),
+                    color: AppColors.primaryColor,
                     onTap: () => onTypeSelected('p'),
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider(height: 1, color: Color(0xFF44C4C5)),
+                    child: Divider(height: 1, color: AppColors.primaryColor),
                   ),
                   _buildOption(
                     title: 'ملف أكسيل',
                     icon: Icons.grid_on_outlined,
-                    color: const Color(0xFF44C4C5),
+                    color: AppColors.primaryColor,
                     onTap: () => onTypeSelected('w'),
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider(height: 1, color: Color(0xFF44C4C5)),
+                    child: Divider(height: 1, color: AppColors.primaryColor),
                   ),
                   _buildOption(
                     title: 'صورة',
                     icon: Icons.image_outlined,
-                    color: const Color(0xFF44C4C5),
+                    color: AppColors.primaryColor,
                     isLast: true,
                     onTap: () => onTypeSelected('i'),
                   ),
@@ -128,11 +128,11 @@ class ChooseFileTypeSheet extends StatelessWidget {
     return ListTile(
       title: Text(
         title,
-        textAlign: TextAlign.right,
+        textAlign: TextAlign.start,
         style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF1D2951)),
+            color: AppColors.secondryColor),
       ),
       trailing: Icon(icon, color: color, size: 30),
       onTap: onTap,

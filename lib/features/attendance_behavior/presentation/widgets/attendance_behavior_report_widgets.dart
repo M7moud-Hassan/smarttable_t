@@ -18,7 +18,7 @@ class StudentReportStat extends StatelessWidget {
     return Chip(
       backgroundColor: Colors.white,
       side: BorderSide(
-        color: color?.withValues(alpha: .55) ?? const Color(0xFFD7D7D7),
+        color: color?.withValues(alpha: .55) ?? AppColors.border,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       label: Text(
@@ -49,7 +49,7 @@ class StudentReportEntry extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: Color(0xFFD7D7D7)),
+        side: const BorderSide(color: AppColors.border),
       ),
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(

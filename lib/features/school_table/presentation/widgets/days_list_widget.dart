@@ -34,7 +34,7 @@ class DaysListWidget extends ConsumerWidget {
                         isSelected ? FontWeight.bold : FontWeight.w500,
                     color: isSelected
                         ? AppColors.primaryColor
-                        : const Color(0xFF1E3A5F),
+                        : AppColors.secondryColor,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -46,7 +46,7 @@ class DaysListWidget extends ConsumerWidget {
                         isSelected ? FontWeight.bold : FontWeight.w500,
                     color: isSelected
                         ? AppColors.primaryColor
-                        : const Color(0xFF1E3A5F),
+                        : AppColors.secondryColor,
                   ),
                 ),
                 const SizedBox(height: 6),

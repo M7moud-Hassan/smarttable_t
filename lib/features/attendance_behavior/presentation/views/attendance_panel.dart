@@ -132,16 +132,8 @@ class AttendancePanel extends ConsumerWidget {
             SlidingDropdown<AttendanceStatus>(
               value: state.selectedAttendanceStatus,
               menuMaxHeight: 180,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'اختر حالة الحضور للطلاب المحددين',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: AppColors.primaryColor),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: AppColors.primaryColor),
-                ),
               ),
               items: attendanceStates
                   .map(
@@ -184,7 +176,7 @@ class AttendancePanel extends ConsumerWidget {
                         width: 25,
                         height: 25,
                         decoration: const BoxDecoration(
-                          color: Color(0xFFF0FCFC),
+                          color: AppColors.primarySurface,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -208,7 +200,8 @@ class AttendancePanel extends ConsumerWidget {
                     ? null
                     : recording
                         ? (student.canModifyAttendance
-                            ? () => ref.read(attendanceBehaviorProvider.notifier)
+                            ? () => ref
+                                .read(attendanceBehaviorProvider.notifier)
                                 .toggleAttendanceStudent(student.id)
                             : null)
                         : () => _showStudentActions(context, ref, student),
@@ -236,11 +229,8 @@ class AttendancePanel extends ConsumerWidget {
                       onFinishedRecording();
                     } catch (error) {
                       if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(perseveranceErrorMessage(error)),
-                        ),
-                      );
+                      context
+                          .showSnackbarError(perseveranceErrorMessage(error));
                     }
                   },
           ),
@@ -259,19 +249,21 @@ class AttendancePanel extends ConsumerWidget {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: const Color(0xFFF7FAFA),
+      backgroundColor: AppColors.surfaceMuted,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       builder: (sheetContext) {
-        Widget actionTile(IconData icon, String title, String subtitle, String value) {
+        Widget actionTile(
+            IconData icon, String title, String subtitle, String value) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
               child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
                 leading: Container(
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
@@ -280,14 +272,20 @@ class AttendancePanel extends ConsumerWidget {
                   ),
                   child: Icon(icon, color: AppColors.primaryColor, size: 21),
                 ),
-                title: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
-                subtitle: Text(subtitle, style: const TextStyle(fontSize: 11, color: Color(0xFF758484))),
-                trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF879797)),
+                title: Text(title,
+                    style: const TextStyle(
+                        fontSize: 14, fontWeight: FontWeight.w800)),
+                subtitle: Text(subtitle,
+                    style: const TextStyle(
+                        fontSize: 11, color: AppColors.textMuted)),
+                trailing: const Icon(Icons.chevron_right_rounded,
+                    color: AppColors.textMuted),
                 onTap: () => Navigator.pop(sheetContext, value),
               ),
             ),
           );
         }
+
         return Directionality(
           textDirection: TextDirection.rtl,
           child: SafeArea(
@@ -301,12 +299,17 @@ class AttendancePanel extends ConsumerWidget {
                   Row(children: [
                     StudentAvatar(name: student.name, radius: 22),
                     const SizedBox(width: 12),
-                    Expanded(child: Column(
+                    Expanded(
+                        child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('تفاصيل الطالب', style: TextStyle(fontSize: 11, color: Color(0xFF758484))),
+                        const Text('تفاصيل الطالب',
+                            style: TextStyle(
+                                fontSize: 11, color: AppColors.textMuted)),
                         const SizedBox(height: 3),
-                        Text(student.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                        Text(student.name,
+                            style: const TextStyle(
+                                fontSize: 17, fontWeight: FontWeight.w800)),
                       ],
                     )),
                     AttendanceStatusBadge(status: student.attendanceStatus),
@@ -315,18 +318,24 @@ class AttendancePanel extends ConsumerWidget {
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE3EEEE))),
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.border)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('حالة الحضور', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                        const Text('حالة الحضور',
+                            style: TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.w800)),
                         const SizedBox(height: 12),
                         AttendanceStatusBadge(status: student.attendanceStatus),
                         _SavedAttendanceDetails(student: student),
                         if (student.canModifyAttendance) ...[
                           const SizedBox(height: 8),
                           OutlinedButton.icon(
-                            onPressed: () => Navigator.pop(sheetContext, 'edit'),
+                            onPressed: () =>
+                                Navigator.pop(sheetContext, 'edit'),
                             icon: const Icon(Icons.edit_outlined, size: 16),
                             label: const Text('تعديل حالة الحضور'),
                           ),
@@ -335,11 +344,16 @@ class AttendancePanel extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  const Text('المتابعة والإجراءات', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                  const Text('المتابعة والإجراءات',
+                      style:
+                          TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 10),
-                  actionTile(Icons.history_rounded, 'سجل حضور الطالب', 'عرض سجل الحضور', 'history'),
-                  actionTile(Icons.assignment_outlined, 'اتخاذ إجراء', 'إضافة إجراء للطالب', 'take-action'),
-                  actionTile(Icons.fact_check_outlined, 'الإجراءات المتخذة', 'عرض الإجراءات السابقة', 'actions'),
+                  actionTile(Icons.history_rounded, 'سجل حضور الطالب',
+                      'عرض سجل الحضور', 'history'),
+                  actionTile(Icons.assignment_outlined, 'اتخاذ إجراء',
+                      'إضافة إجراء للطالب', 'take-action'),
+                  actionTile(Icons.fact_check_outlined, 'الإجراءات المتخذة',
+                      'عرض الإجراءات السابقة', 'actions'),
                 ],
               ),
             ),
@@ -384,11 +398,7 @@ class AttendancePanel extends ConsumerWidget {
         ref.read(attendanceBehaviorProvider).filters?.allowedAttendanceStates ??
             const <PerseveranceOption>[];
     if (attendanceStates.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('لا توجد حالات حضور متاحة لهذا المعلم'),
-        ),
-      );
+      context.showSnackbarInfo('لا توجد حالات حضور متاحة لهذا المعلم');
       return;
     }
     final allowedStatuses = attendanceStates
@@ -409,13 +419,17 @@ class AttendancePanel extends ConsumerWidget {
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('تعديل حالة الحضور', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+              const Text('تعديل حالة الحضور',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
-              Text(student.name, style: const TextStyle(fontSize: 13, color: Color(0xFF758484))),
+              Text(student.name,
+                  style: const TextStyle(
+                      fontSize: 13, color: AppColors.textMuted)),
             ],
           ),
           content: SizedBox(
@@ -426,7 +440,11 @@ class AttendancePanel extends ConsumerWidget {
                 children: [
                   Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text('حالة الحضور', style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                    child: Text('حالة الحضور',
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleSmall
+                            ?.copyWith(fontWeight: FontWeight.w800)),
                   ),
                   const SizedBox(height: 10),
                   Wrap(
@@ -437,15 +455,23 @@ class AttendancePanel extends ConsumerWidget {
                       final selected = selectedStatus == status;
                       final color = attendanceStatusColor(status);
                       return ChoiceChip(
-                        label: Text(option.label.isEmpty ? status.label : option.label),
+                        label: Text(
+                            option.label.isEmpty ? status.label : option.label),
                         selected: selected,
                         showCheckmark: false,
-                        avatar: Icon(selected ? Icons.check_circle_rounded : Icons.circle_outlined,
-                            size: 18, color: selected ? color : const Color(0xFF9AA7A7)),
+                        avatar: Icon(
+                            selected
+                                ? Icons.check_circle_rounded
+                                : Icons.circle_outlined,
+                            size: 18,
+                            color: selected ? color : AppColors.textDisabled),
                         selectedColor: color.withValues(alpha: .1),
-                        backgroundColor: const Color(0xFFF7FAFA),
-                        side: BorderSide(color: selected ? color : const Color(0xFFE1EAEA)),
-                        labelStyle: TextStyle(color: selected ? color : const Color(0xFF444F50), fontWeight: FontWeight.w700),
+                        backgroundColor: AppColors.surfaceMuted,
+                        side: BorderSide(
+                            color: selected ? color : AppColors.border),
+                        labelStyle: TextStyle(
+                            color: selected ? color : AppColors.textPrimary,
+                            fontWeight: FontWeight.w700),
                         onSelected: (_) => setDialogState(() {
                           selectedStatus = status;
                           noteDraft = AttendanceNoteDraft(note: noteDraft.note);
@@ -490,9 +516,7 @@ class AttendancePanel extends ConsumerWidget {
       context.showSnackbarSuccess('تم تعديل حالة الحضور بنجاح');
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     }
   }
 }
@@ -533,7 +557,8 @@ class _AttendanceNoteEditor extends StatelessWidget {
           SlidingDropdown<String>(
             value: selected?.value ?? '',
             decoration: const InputDecoration(
-                isDense: true, border: OutlineInputBorder()),
+              isDense: true,
+            ),
             items: [
               const DropdownMenuItem(value: '', child: Text('بدون ملاحظة')),
               ...options.map((option) => DropdownMenuItem(
@@ -557,7 +582,8 @@ class _AttendanceNoteEditor extends StatelessWidget {
                   ? draft!.excuseStatus
                   : 'unexcused',
               decoration: const InputDecoration(
-                  isDense: true, border: OutlineInputBorder()),
+                isDense: true,
+              ),
               items: const [
                 DropdownMenuItem(value: 'unexcused', child: Text('بدون عذر')),
                 DropdownMenuItem(value: 'excused', child: Text('بعذر')),
@@ -583,7 +609,8 @@ class _AttendanceNoteEditor extends StatelessWidget {
             maxLines: 2,
             textDirection: TextDirection.rtl,
             decoration: const InputDecoration(
-                hintText: 'ملاحظات (اختياري)', border: OutlineInputBorder()),
+              hintText: 'ملاحظات (اختياري)',
+            ),
           ),
         ],
       ),
@@ -618,7 +645,7 @@ class _SavedAttendanceDetails extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 9, vertical: 5),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF0F7F7),
+                          color: AppColors.primarySurface,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(label,
@@ -635,7 +662,7 @@ class _SavedAttendanceDetails extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    fontSize: 12, height: 1.5, color: Color(0xFF58656B))),
+                    fontSize: 12, height: 1.5, color: AppColors.textSecondary)),
           ],
         ],
       ),

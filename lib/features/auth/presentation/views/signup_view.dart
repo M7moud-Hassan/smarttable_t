@@ -28,7 +28,6 @@ class SignupView extends HookConsumerWidget with ValidationMixin {
         if (state.state == RequestResponseState.success) {
           if (state.actionOnDone == ActionOnDone.registerSucess) {
             context.showSnackbarSuccess(context.locale.sucessMessage);
-            context.showSnackbarSuccess(context.locale.sucessMessage);
             ref.invalidate(homeMenuProvider);
             ref.invalidate(profileProvider);
             context.pushAndRemoveOthers(const MainLayoutView());

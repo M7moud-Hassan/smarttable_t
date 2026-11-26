@@ -27,7 +27,7 @@ class BehaviorTodayView extends ConsumerWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FBFB),
+        backgroundColor: AppColors.surfaceMuted,
         appBar: const FeatureTitleAppBar(title: 'سجل الحصة'),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
@@ -37,7 +37,7 @@ class BehaviorTodayView extends ConsumerWidget {
               '${state.behaviorRoster?.sessionLabel ?? ''}',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: Color(0xFF777777),
+                color: AppColors.textMuted,
                 fontSize: 13,
               ),
             ),
@@ -92,7 +92,7 @@ class BehaviorTodayView extends ConsumerWidget {
               'يعرض هذا السجل الملاحظات الحالية للحصة. سيُضاف الترتيب الزمني عند ربط واجهة سجل الأدوات.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Color(0xFF858585),
+                color: AppColors.textMuted,
                 fontSize: 11,
                 height: 1.4,
               ),
@@ -200,7 +200,7 @@ class _TodayEntryCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Color(0xFF6F6F6F),
+                    color: AppColors.textMuted,
                     fontSize: 12,
                   ),
                 ),

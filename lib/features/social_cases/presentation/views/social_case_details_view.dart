@@ -121,7 +121,7 @@ class _SocialCaseExpansionItemState extends State<_SocialCaseExpansionItem>
                     Expanded(
                       child: Text(
                         widget.title,
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.start,
                         style: context.textTheme.titleMedium!.copyWith(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -241,7 +241,7 @@ class _SocialCaseExpansionItemState extends State<_SocialCaseExpansionItem>
           ),
         ],
       ),
-      textAlign: TextAlign.right,
+      textAlign: TextAlign.start,
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:smart_table_app/core/widgets/app_button.dart';
 import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/loading_widget.dart';
+import 'package:smart_table_app/features/absence_requests/presentation/views/absence_requests_view.dart';
 import 'package:smart_table_app/features/circulars/presentation/views/circulars_view.dart';
 import 'package:smart_table_app/features/administrative_actions/presentation/views/administrative_actions_view.dart';
 import 'package:smart_table_app/features/attendance_behavior/presentation/views/attendance_behavior_view.dart';
@@ -42,7 +43,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final homeAsync = ref.watch(homeMenuProvider);
     return homeAsync.when(
         data: (data) {
-          final smartScheduleIds = [1, 2, 3, 10, 12, 14];
+          final smartScheduleIds = [1, 2, 3, 10, 12, 14, 15];
           final filteredMenus = activeTab == 0
               ? data.menus
                   .where((m) => smartScheduleIds.contains(m.id))
@@ -318,6 +319,9 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                       ),
                                     );
                                     break;
+                                  case 15:
+                                    context.push(const AbsenceRequestsView());
+                                    break;
                                 }
                               },
                         child: Container(
@@ -341,7 +345,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                   return Container(
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFE6FAFA),
+                                      color: AppColors.primarySurfaceStrong,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Icon(
@@ -365,7 +369,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                     break;
                                   case 3:
                                     iconPath = SvgAssets.dutyRoster;
-                                    bgColor = const Color(0xFFE6FAFA);
+                                    bgColor = AppColors.primarySurfaceStrong;
                                     break;
                                   case 10:
                                     iconPath = SvgAssets.groupds;
@@ -377,7 +381,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                     break;
                                   case 5:
                                     iconPath = SvgAssets.groupw;
-                                    bgColor = const Color(0xFFE6FAFA);
+                                    bgColor = AppColors.primarySurfaceStrong;
                                     break;
                                   case 6:
                                     iconPath = SvgAssets.group82;
@@ -397,7 +401,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                     break;
                                   case 11:
                                     iconPath = SvgAssets.perform21;
-                                    bgColor = const Color(0xFFE6FAFA);
+                                    bgColor = AppColors.primarySurfaceStrong;
                                     break;
                                   case 12:
                                     iconPath = SvgAssets.teacherPreferences;
@@ -410,6 +414,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                   case 14:
                                     iconPath = SvgAssets.file06;
                                     bgColor = const Color(0xFFF4EBFF);
+                                    break;
+                                  case 15:
+                                    iconPath = SvgAssets.administrativeActions;
+                                    bgColor = AppColors.primarySurfaceStrong;
                                     break;
                                   default:
                                     iconPath = SvgAssets.table;
@@ -432,7 +440,9 @@ class _HomeViewState extends ConsumerState<HomeView> {
                               }),
                               const Spacer(),
                               Text(
-                                item.title,
+                                item.id == 15
+                                    ? context.locale.absenceRequests
+                                    : item.title,
                                 style: context.textTheme.titleMedium!.copyWith(
                                     fontSize: isTablet ? 18 : 14,
                                     fontWeight: FontWeight.bold),
@@ -508,7 +518,7 @@ class _AttendanceBehaviorHomeCard extends StatelessWidget {
           children: [
             DecoratedBox(
               decoration: const BoxDecoration(
-                color: Color(0xFFE6FAFA),
+                color: AppColors.primarySurfaceStrong,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
               child: Padding(

@@ -164,8 +164,8 @@ class BehaviorPanel extends ConsumerWidget {
                   badge: PointBadge(points: student.totalBehaviorPoints),
                   footer: notes.isEmpty
                       ? const Text('لا توجد ملاحظات مسجلة',
-                          style:
-                              TextStyle(color: Color(0xFF686868), fontSize: 12))
+                          style: TextStyle(
+                              color: AppColors.textMuted, fontSize: 12))
                       : Wrap(
                           spacing: 6,
                           runSpacing: 6,
@@ -259,7 +259,7 @@ class BehaviorPanel extends ConsumerWidget {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: const Color(0xFFF7FAFA),
+      backgroundColor: AppColors.surfaceMuted,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -289,9 +289,9 @@ class BehaviorPanel extends ConsumerWidget {
                         fontSize: 14, fontWeight: FontWeight.w800)),
                 subtitle: Text(subtitle,
                     style: const TextStyle(
-                        fontSize: 11, color: Color(0xFF758484))),
+                        fontSize: 11, color: AppColors.textMuted)),
                 trailing: const Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF879797)),
+                    color: AppColors.textMuted),
                 onTap: () => Navigator.pop(sheetContext, value),
               ),
             ),
@@ -317,7 +317,7 @@ class BehaviorPanel extends ConsumerWidget {
                       children: [
                         const Text('تفاصيل الطالب',
                             style: TextStyle(
-                                fontSize: 11, color: Color(0xFF758484))),
+                                fontSize: 11, color: AppColors.textMuted)),
                         const SizedBox(height: 3),
                         Text(student.name,
                             style: const TextStyle(
@@ -334,7 +334,7 @@ class BehaviorPanel extends ConsumerWidget {
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFE3EEEE))),
+                        border: Border.all(color: AppColors.border)),
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -349,13 +349,13 @@ class BehaviorPanel extends ConsumerWidget {
                                         fontSize: 14))),
                             Text('${notes.length}',
                                 style: const TextStyle(
-                                    color: Color(0xFF758484), fontSize: 12)),
+                                    color: AppColors.textMuted, fontSize: 12)),
                           ]),
                           const SizedBox(height: 12),
                           if (notes.isEmpty)
                             const Text('لا توجد ملاحظات مسجلة',
                                 style: TextStyle(
-                                    color: Color(0xFF758484), fontSize: 12))
+                                    color: AppColors.textMuted, fontSize: 12))
                           else
                             for (final item in notes)
                               Container(
@@ -460,9 +460,7 @@ class BehaviorPanel extends ConsumerWidget {
   }) async {
     final state = ref.read(attendanceBehaviorProvider);
     if (state.behaviorNotes.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('لا توجد ملاحظات سلوك متاحة')),
-      );
+      context.showSnackbarInfo('لا توجد ملاحظات سلوك متاحة');
       return false;
     }
     final note = await showBehaviorNotePickerSheet(
@@ -483,9 +481,7 @@ class BehaviorPanel extends ConsumerWidget {
       return true;
     } catch (error) {
       if (!context.mounted) return false;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
       return false;
     }
   }
@@ -562,7 +558,7 @@ class BehaviorPanel extends ConsumerWidget {
                       width: 36,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFDDDDDD),
+                        color: AppColors.border,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -600,7 +596,7 @@ class BehaviorPanel extends ConsumerWidget {
                           const Text(
                             'حدد الملاحظات التي تريد الاحتفاظ بها أو إضافتها',
                             style: TextStyle(
-                                fontSize: 12, color: Color(0xFF686868)),
+                                fontSize: 12, color: AppColors.textMuted),
                           ),
                           const SizedBox(height: 14),
                           for (final note in ref
@@ -618,7 +614,7 @@ class BehaviorPanel extends ConsumerWidget {
                                   side: BorderSide(
                                     color: selectedNoteIds.contains(note.id)
                                         ? AppColors.primaryColor
-                                        : const Color(0xFFE6EEEE),
+                                        : AppColors.border,
                                   ),
                                 ),
                                 clipBehavior: Clip.antiAlias,
@@ -693,9 +689,7 @@ class BehaviorPanel extends ConsumerWidget {
       context.showSnackbarSuccess('تم تعديل ملاحظة السلوك بنجاح');
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     }
   }
 
@@ -721,9 +715,7 @@ class BehaviorPanel extends ConsumerWidget {
       context.showSnackbarSuccess('تم حذف ملاحظة السلوك بنجاح');
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     }
   }
 }
@@ -754,7 +746,7 @@ class _BehaviorStudentCard extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : .48,
         child: Material(
-          color: selected ? const Color(0xFFF0FCFC) : Colors.white,
+          color: selected ? AppColors.primarySurface : Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(

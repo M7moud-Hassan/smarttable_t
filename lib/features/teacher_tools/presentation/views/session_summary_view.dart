@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
@@ -110,9 +111,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     }
   }
 
@@ -164,7 +163,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                               child: Text(
                                 'يتحدّث هذا الملخص تلقائيًا من بيانات المواظبة والسلوك والسؤال السريع.',
                                 style: TextStyle(
-                                  color: Color(0xFF267E4B),
+                                  color: AppColors.success,
                                   fontSize: 13,
                                   height: 1.4,
                                   fontWeight: FontWeight.w600,
@@ -279,7 +278,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                               width: double.infinity,
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF7F7F7),
+                                color: AppColors.surfaceMuted,
                                 borderRadius: BorderRadius.circular(11),
                               ),
                               child: Text(
@@ -334,7 +333,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF0FCFC),
+                            color: AppColors.primarySurface,
                             borderRadius: BorderRadius.circular(15),
                             border: Border.all(
                               color:
@@ -392,7 +391,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                                 child: Text(
                                   'تم حفظ ملخص سابق لهذه الحصة. الحفظ الآن سينشئ شاهدًا جديدًا.',
                                   style: TextStyle(
-                                    color: Color(0xFF267E4B),
+                                    color: AppColors.success,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -403,35 +402,17 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                         ),
                         const SizedBox(height: 12),
                       ],
-                      DropdownButtonFormField<int>(
-                        initialValue: _categoryId,
-                        isExpanded: true,
-                        itemHeight: null,
-                        selectedItemBuilder: (context) => _categories
-                            .map(
-                              (category) => Text(
-                                category.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            )
-                            .toList(growable: false),
-                        decoration: InputDecoration(
+                      SlidingDropdown<int>(
+                        value: _categoryId,
+                        decoration: const InputDecoration(
                           labelText: 'تصنيف شاهد الأداء',
-                          prefixIcon: const Icon(Icons.folder_outlined),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
+                          prefixIcon: Icon(Icons.folder_outlined),
                         ),
                         items: _categories
                             .map(
                               (category) => DropdownMenuItem(
                                 value: category.id,
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 12),
-                                  child: Text(category.name),
-                                ),
+                                child: Text(category.name),
                               ),
                             )
                             .toList(growable: false),
@@ -445,7 +426,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF7F7F7),
+                          color: AppColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Row(
@@ -468,7 +449,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
                                   Text(
                                     'يُنشأ تلقائيًا عند الحفظ',
                                     style: TextStyle(
-                                      color: Color(0xFF777777),
+                                      color: AppColors.textMuted,
                                       fontSize: 11,
                                     ),
                                   ),
@@ -542,7 +523,7 @@ class _SummarySectionCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: selected ? color : const Color(0xFFE3E3E3),
+              color: selected ? color : AppColors.border,
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -574,7 +555,7 @@ class _SummarySectionCard extends StatelessWidget {
                         Text(
                           subtitle,
                           style: const TextStyle(
-                            color: Color(0xFF747474),
+                            color: AppColors.textMuted,
                             fontSize: 11,
                           ),
                         ),
@@ -627,7 +608,7 @@ class _SummaryMetric extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Color(0xFF747474), fontSize: 10),
+          style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
         ),
       ],
     );

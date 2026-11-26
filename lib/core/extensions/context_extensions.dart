@@ -89,54 +89,64 @@ extension ContextExtensions<T> on BuildContext {
     );
   }
 
-  void showSnackbarError(String message) {
-    ScaffoldMessenger.of(this).clearSnackBars();
-    ScaffoldMessenger.of(this).showSnackBar(
-      _snackbarContent(
-        backgroundColor: Colors.red,
+  void showSnackbarError(String message) => _showSnackbar(
         message: message,
-        icon: Icons.info,
-      ),
-    );
-  }
+        backgroundColor: AppColors.error,
+        icon: Icons.error_outline_rounded,
+      );
 
-  void showSnackbarSuccess(String message) {
-    ScaffoldMessenger.of(this).clearSnackBars();
-    ScaffoldMessenger.of(this).showSnackBar(
-      _snackbarContent(
-        backgroundColor: const Color.fromARGB(255, 27, 148, 92),
+  void showSnackbarSuccess(String message) => _showSnackbar(
         message: message,
-        icon: Icons.check_circle,
-      ),
-    );
-  }
+        backgroundColor: AppColors.success,
+        icon: Icons.check_circle_outline_rounded,
+      );
 
-  SnackBar _snackbarContent({
+  void showSnackbarInfo(String message) => _showSnackbar(
+        message: message,
+        backgroundColor: AppColors.secondryColor,
+        icon: Icons.info_outline_rounded,
+      );
+
+  void showSnackbarWarning(String message) => _showSnackbar(
+        message: message,
+        backgroundColor: AppColors.warning,
+        icon: Icons.warning_amber_rounded,
+      );
+
+  void _showSnackbar({
     required Color backgroundColor,
     required String message,
     required IconData icon,
   }) {
-    return SnackBar(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: backgroundColor,
-      content: Row(
-        children: [
-          Expanded(
-            flex: 10,
-            child: Text(
-              message,
-              style: theme.textTheme.labelMedium!.copyWith(
-                fontSize: 12,
-                color: Colors.white,
+    final messenger = ScaffoldMessenger.of(this);
+    // Replace earlier feedback so stale messages do not queue up.
+    messenger.clearSnackBars();
+    messenger.removeCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: backgroundColor,
+        duration: const Duration(seconds: 4),
+        margin: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        content: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(
+              child: Icon(icon, color: AppColors.surface, size: 22),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                textAlign: TextAlign.start,
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  color: AppColors.surface,
+                ),
               ),
             ),
-          ),
-          Expanded(
-              child: Icon(
-            icon,
-            color: Colors.white,
-          )),
-        ],
+          ],
+        ),
       ),
     );
   }

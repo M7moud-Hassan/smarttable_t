@@ -58,27 +58,7 @@ class UploadWeekPlanSheet extends ConsumerWidget {
                         ),
                       ),
                       menuMaxHeight: 180,
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: Colors.white,
-                        contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 14),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              const BorderSide(color: AppColors.primaryColor),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              const BorderSide(color: AppColors.primaryColor),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                              color: AppColors.primaryColor, width: 2),
-                        ),
-                      ),
+                      decoration: const InputDecoration(),
                       items: weeks.map((week) {
                         return DropdownMenuItem<int>(
                           value: week.id,
@@ -136,7 +116,7 @@ class UploadWeekPlanSheet extends ConsumerWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 40),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEBEBEB),
+                  color: AppColors.divider,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(

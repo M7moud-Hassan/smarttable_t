@@ -167,7 +167,7 @@ class ProfileView extends ConsumerWidget {
               ),
               Text('@${profile.schoolName}',
                   style:
-                      const TextStyle(color: Color(0xFF8D8D8D), fontSize: 13)),
+                      const TextStyle(color: AppColors.textMuted, fontSize: 13)),
               const SizedBox(
                 height: 15,
               ),
@@ -180,7 +180,7 @@ class ProfileView extends ConsumerWidget {
                 style: ElevatedButton.styleFrom(
                   fixedSize: const Size(130, 36),
                   backgroundColor:
-                      const Color(0xFF4AC2C5), // Teal primary color
+                      AppColors.primaryColor, // Teal primary color
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),

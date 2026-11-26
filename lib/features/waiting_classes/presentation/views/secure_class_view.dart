@@ -113,7 +113,7 @@ class _SecureClassViewState extends ConsumerState<SecureClassView> {
                                 style: context.textTheme.titleMedium!.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: teacher.available
-                                      ? const Color(0xFF1E3A5F)
+                                      ? AppColors.secondryColor
                                       : Colors.grey[600],
                                 ),
                               ),
@@ -213,7 +213,7 @@ class _SecureClassViewState extends ConsumerState<SecureClassView> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(left: 18.0),
+            padding: const EdgeInsetsDirectional.only(end: 18.0),
             child: Container(
               width: 40,
               height: 40,
@@ -232,188 +232,190 @@ class _SecureClassViewState extends ConsumerState<SecureClassView> {
       body: substitutesAsync.when(
         data: (substitutes) {
           return SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 30),
-                  // Headline Text
-                  Text(
-                    "اختر معلماً متاحاً، ثم أرسل الطلب وتابع حالته من قائمة الطلبات.",
-                    textAlign: TextAlign.right,
-                    style: context.textTheme.titleLarge!.copyWith(
-                      color: const Color(0xFF1E2F38),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 40),
-
-                  // Colleague Selector Card / Dropdown
-                  GestureDetector(
-                    onTap: () =>
-                        _showTeacherSelectionBottomSheet(context, substitutes),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: hasError
-                              ? Colors.red
-                              : isSelected
-                                  ? AppColors.primaryColor
-                                  : Colors.grey[300]!,
-                          width: hasError || isSelected ? 2 : 1,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            color:
-                                hasError ? Colors.red : AppColors.primaryColor,
-                            size: 26,
+            child: CustomScrollView(
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(24.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 30),
+                        // Headline Text
+                        Text(
+                          "اختر معلماً متاحاً، ثم أرسل الطلب وتابع حالته من قائمة الطلبات.",
+                          textAlign: TextAlign.start,
+                          style: context.textTheme.titleLarge!.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                            height: 1.5,
                           ),
-                          Expanded(
-                            child: Text(
-                              isSelected
-                                  ? _selectedTeacher!.name
-                                  : "اختر المعلم البديل (مطلوب)",
-                              textAlign: TextAlign.right,
-                              style: context.textTheme.titleMedium!.copyWith(
-                                color: isSelected
-                                    ? (hasError ? Colors.red : Colors.black87)
-                                    : Colors.grey[400],
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                                fontSize: 18,
+                        ),
+                        const SizedBox(height: 40),
+
+                        // Colleague Selector Card / Dropdown
+                        GestureDetector(
+                          onTap: () => _showTeacherSelectionBottomSheet(
+                              context, substitutes),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 16,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: hasError
+                                    ? Colors.red
+                                    : isSelected
+                                        ? AppColors.primaryColor
+                                        : Colors.grey[300]!,
+                                width: hasError || isSelected ? 2 : 1,
                               ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    isSelected
+                                        ? _selectedTeacher!.name
+                                        : "اختر المعلم البديل (مطلوب)",
+                                    textAlign: TextAlign.start,
+                                    style:
+                                        context.textTheme.titleMedium!.copyWith(
+                                      color: isSelected
+                                          ? (hasError
+                                              ? Colors.red
+                                              : Colors.black87)
+                                          : Colors.grey[400],
+                                      fontWeight: isSelected
+                                          ? FontWeight.bold
+                                          : FontWeight.normal,
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Icon(
+                                  Icons.keyboard_arrow_down_rounded,
+                                  color: hasError
+                                      ? Colors.red
+                                      : AppColors.primaryColor,
+                                  size: 26,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // Error Text below selector if applicable
+                        if (hasError) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            _selectedTeacher?.busyReason ??
+                                "المعلم لديه حصة أخرى",
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                              color: Colors.red,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ],
-                      ),
-                    ),
-                  ),
 
-                  // Error Text below selector if applicable
-                  if (hasError) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      _selectedTeacher?.busyReason ?? "المعلم لديه حصة أخرى",
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(
-                        color: Colors.red,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
+                        const SizedBox(height: 24),
 
-                  const SizedBox(height: 24),
-
-                  // Custom Note Field
-                  Text(
-                    "ملاحظة إضافية (اختياري)",
-                    textAlign: TextAlign.right,
-                    style: context.textTheme.titleMedium!.copyWith(
-                      color: AppColors.primaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  TextField(
-                    controller: _noteController,
-                    textAlign: TextAlign.right,
-                    decoration: InputDecoration(
-                      hintText: "اكتب ملاحظة أو توجيه للمعلم البديل...",
-                      hintStyle: TextStyle(color: Colors.grey[400]),
-                      filled: true,
-                      fillColor: Colors.grey[50],
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey[200]!),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey[200]!),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                            color: AppColors.primaryColor, width: 1.5),
-                      ),
-                    ),
-                    maxLines: 3,
-                  ),
-
-                  const Spacer(),
-
-                  // Bottom action button
-                  SizedBox(
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: isButtonActive
-                          ? () async {
-                              final navigator = Navigator.of(context);
-                              final selectionRoute = ModalRoute.of(context);
-                              final success = await ref
-                                  .read(waitingClassNotifierProvider.notifier)
-                                  .secureClassWithSubstitute(
-                                    cellNumber,
-                                    _selectedTeacher!.id,
-                                    _noteController.text,
-                                    fromTeacherTable: widget.fromTeacherTable,
-                                  );
-                              if (success && mounted) {
-                                // The global loading dialog may still be above
-                                // this page. Make the selection page the top
-                                // route first so it is the route replaced by
-                                // the success page, not the loading dialog.
-                                if (selectionRoute != null) {
-                                  navigator.popUntil(
-                                    (route) => route == selectionRoute,
-                                  );
-                                }
-                                navigator.pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const SecureClassSuccessView(),
-                                  ),
-                                );
-                              }
-                            }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: isButtonActive
-                            ? AppColors.primaryColor
-                            : const Color(0xFF8A8A8A),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(28),
+                        // Custom Note Field
+                        Text(
+                          "ملاحظة إضافية (اختياري)",
+                          textAlign: TextAlign.start,
+                          style: context.textTheme.titleMedium!.copyWith(
+                            color: AppColors.primaryColor,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        "إرسال الطلب",
-                        style: TextStyle(
-                          color: isButtonActive ? Colors.white : Colors.white70,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                        const SizedBox(height: 10),
+                        TextField(
+                          controller: _noteController,
+                          textAlign: TextAlign.start,
+                          decoration: const InputDecoration(
+                            hintText: "اكتب ملاحظة أو توجيه للمعلم البديل...",
+                          ),
+                          maxLines: 3,
                         ),
-                      ),
+
+                        const Spacer(),
+
+                        // Bottom action button
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 56),
+                          child: ElevatedButton(
+                            onPressed: isButtonActive
+                                ? () async {
+                                    final navigator = Navigator.of(context);
+                                    final selectionRoute =
+                                        ModalRoute.of(context);
+                                    final success = await ref
+                                        .read(waitingClassNotifierProvider
+                                            .notifier)
+                                        .secureClassWithSubstitute(
+                                          cellNumber,
+                                          _selectedTeacher!.id,
+                                          _noteController.text,
+                                          fromTeacherTable:
+                                              widget.fromTeacherTable,
+                                        );
+                                    if (success && mounted) {
+                                      // The global loading dialog may still be above
+                                      // this page. Make the selection page the top
+                                      // route first so it is the route replaced by
+                                      // the success page, not the loading dialog.
+                                      if (selectionRoute != null) {
+                                        navigator.popUntil(
+                                          (route) => route == selectionRoute,
+                                        );
+                                      }
+                                      navigator.pushReplacement(
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const SecureClassSuccessView(),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: isButtonActive
+                                  ? AppColors.primaryColor
+                                  : AppColors.textMuted,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(28),
+                              ),
+                            ),
+                            child: Text(
+                              "إرسال الطلب",
+                              style: TextStyle(
+                                color: isButtonActive
+                                    ? Colors.white
+                                    : Colors.white70,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 20),
-                ],
-              ),
+                ),
+              ],
             ),
           );
         },

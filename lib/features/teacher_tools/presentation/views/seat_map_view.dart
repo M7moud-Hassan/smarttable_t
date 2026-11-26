@@ -122,9 +122,7 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     }
   }
 
@@ -159,14 +157,11 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-      ),
       builder: (sheetContext) => Directionality(
         textDirection: TextDirection.rtl,
         child: SafeArea(
-          child: Padding(
+          child: Container(
+            width: double.infinity,
             padding: EdgeInsets.fromLTRB(
               18,
               12,
@@ -180,13 +175,14 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
                   width: 44,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD8D8D8),
+                    color: AppColors.border,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   occupant == null ? 'إسناد طالب للمقعد' : 'تعديل المقعد',
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: AppColors.secondryColor,
                     fontSize: 20,
@@ -216,7 +212,10 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
                     child: _unassignedStudents.isEmpty
                         ? const Padding(
                             padding: EdgeInsets.all(24),
-                            child: Text('تم إسناد جميع الطلاب إلى مقاعد'),
+                            child: Text(
+                              'تم إسناد جميع الطلاب إلى مقاعد',
+                              textAlign: TextAlign.center,
+                            ),
                           )
                         : ListView.builder(
                             shrinkWrap: true,
@@ -270,37 +269,57 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
                         compact: true,
                       ),
                       const SizedBox(height: 18),
-                      Row(
-                        children: [
-                          const Expanded(
-                            child: TeacherToolSectionTitle(
-                              title: 'شكل الفصل',
-                              subtitle:
-                                  'اضغط على أي مقعد لإسناد طالب أو تغييره',
-                            ),
-                          ),
-                          _GridSizeControl(
-                            label: 'صفوف',
-                            value: _rows,
-                            onDecrease: _rows > 2
-                                ? () => _changeGrid(rows: _rows - 1)
-                                : null,
-                            onIncrease: _rows < 6
-                                ? () => _changeGrid(rows: _rows + 1)
-                                : null,
-                          ),
-                          const SizedBox(width: 7),
-                          _GridSizeControl(
-                            label: 'أعمدة',
-                            value: _cols,
-                            onDecrease: _cols > 2
-                                ? () => _changeGrid(cols: _cols - 1)
-                                : null,
-                            onIncrease: _cols < 6
-                                ? () => _changeGrid(cols: _cols + 1)
-                                : null,
-                          ),
-                        ],
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          const title = TeacherToolSectionTitle(
+                            title: 'شكل الفصل',
+                            subtitle: 'اضغط على أي مقعد لإسناد طالب أو تغييره',
+                          );
+                          final controls = Wrap(
+                            spacing: 7,
+                            runSpacing: 7,
+                            children: [
+                              _GridSizeControl(
+                                label: 'صفوف',
+                                value: _rows,
+                                onDecrease: _rows > 2
+                                    ? () => _changeGrid(rows: _rows - 1)
+                                    : null,
+                                onIncrease: _rows < 6
+                                    ? () => _changeGrid(rows: _rows + 1)
+                                    : null,
+                              ),
+                              _GridSizeControl(
+                                label: 'أعمدة',
+                                value: _cols,
+                                onDecrease: _cols > 2
+                                    ? () => _changeGrid(cols: _cols - 1)
+                                    : null,
+                                onIncrease: _cols < 6
+                                    ? () => _changeGrid(cols: _cols + 1)
+                                    : null,
+                              ),
+                            ],
+                          );
+                          if (constraints.maxWidth < 400 ||
+                              MediaQuery.textScalerOf(context).scale(16) > 18) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                title,
+                                const SizedBox(height: 12),
+                                controls
+                              ],
+                            );
+                          }
+                          return Row(
+                            children: [
+                              const Expanded(child: title),
+                              const SizedBox(width: 12),
+                              controls,
+                            ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 16),
                       const _TeacherDesk(),
@@ -310,7 +329,7 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
                         decoration: BoxDecoration(
                           color: teacherToolsSurface,
                           borderRadius: BorderRadius.circular(19),
-                          border: Border.all(color: const Color(0xFFE3EEEE)),
+                          border: Border.all(color: AppColors.border),
                         ),
                         child: GridView.builder(
                           shrinkWrap: true,
@@ -377,7 +396,7 @@ class _SeatMapViewState extends ConsumerState<SeatMapView> {
                                     radius: 13,
                                   ),
                                   side: BorderSide.none,
-                                  backgroundColor: const Color(0xFFF4F4F4),
+                                  backgroundColor: AppColors.surfaceMuted,
                                 ),
                               )
                               .toList(growable: false),
@@ -418,7 +437,7 @@ class _GridSizeControl extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F5F5),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -473,9 +492,7 @@ class _TinyControlButton extends StatelessWidget {
         child: Icon(
           icon,
           size: 16,
-          color: onPressed == null
-              ? const Color(0xFFC8C8C8)
-              : AppColors.secondryColor,
+          color: onPressed == null ? AppColors.border : AppColors.secondryColor,
         ),
       ),
     );
@@ -528,7 +545,7 @@ class _SeatCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: student == null ? Colors.white : const Color(0xFFE7F8F8),
+      color: student == null ? Colors.white : AppColors.primarySurfaceStrong,
       borderRadius: BorderRadius.circular(13),
       child: InkWell(
         borderRadius: BorderRadius.circular(13),
@@ -538,9 +555,8 @@ class _SeatCell extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
-              color: student == null
-                  ? const Color(0xFFD8E3E3)
-                  : AppColors.primaryColor,
+              color:
+                  student == null ? AppColors.border : AppColors.primaryColor,
             ),
           ),
           child: student == null
@@ -549,13 +565,13 @@ class _SeatCell extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.add_rounded,
-                      color: Color(0xFF9AABAB),
+                      color: AppColors.textDisabled,
                       size: 20,
                     ),
                     Text(
                       '$seatNumber',
                       style: const TextStyle(
-                        color: Color(0xFF8A9999),
+                        color: AppColors.textDisabled,
                         fontSize: 10,
                       ),
                     ),

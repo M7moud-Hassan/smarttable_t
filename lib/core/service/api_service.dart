@@ -59,6 +59,7 @@ class ApiService {
       'data',
       'success',
       'message',
+      'msg',
       'error',
       'detail',
       'errors',

@@ -225,7 +225,7 @@ class _SubjectTile extends StatelessWidget {
                       style: TextStyle(
                         color: isUnavailable
                             ? AppColors.textGrayColor
-                            : const Color(0xFF2B2B2B),
+                            : AppColors.textPrimary,
                         fontSize: 16.5,
                         fontWeight: FontWeight.w500,
                       ),

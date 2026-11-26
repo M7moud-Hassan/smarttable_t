@@ -97,7 +97,7 @@ class _HealthCaseExpansionItemState extends State<_HealthCaseExpansionItem>
                   Expanded(
                     child: Text(
                       widget.title,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: context.textTheme.titleMedium!.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.normal,

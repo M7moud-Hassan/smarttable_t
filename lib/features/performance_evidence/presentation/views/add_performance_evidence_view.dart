@@ -226,30 +226,17 @@ class _AddPerformanceEvidenceViewState
     return SlidingDropdown<int>(
       value: value,
       hint: Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerStart,
         child: Text(hint, style: const TextStyle(color: Colors.grey)),
       ),
       iconColor: AppColors.primaryColor,
       menuMaxHeight: 200,
-      decoration: InputDecoration(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide:
-              BorderSide(color: AppColors.primaryColor.withValues(alpha: 0.5)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide:
-              BorderSide(color: AppColors.primaryColor.withValues(alpha: 0.5)),
-        ),
-      ),
+      decoration: const InputDecoration(),
       items: categories.where((category) => category.id != null).map((cat) {
         return DropdownMenuItem<int>(
           value: cat.id!,
           child: Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(cat.name),
           ),
         );
@@ -277,13 +264,13 @@ class _AddPerformanceEvidenceViewState
         width: double.infinity,
         height: 180,
         decoration: BoxDecoration(
-          color: const Color(0xFFEEEEEE),
+          color: AppColors.divider,
           borderRadius: BorderRadius.circular(15),
         ),
         child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.upload, size: 50, color: Color(0xFF333333)),
+            Icon(Icons.upload, size: 50, color: AppColors.textPrimary),
             SizedBox(height: 10),
             Text(
               'تحميل الملف',

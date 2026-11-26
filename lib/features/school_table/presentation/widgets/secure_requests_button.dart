@@ -9,7 +9,7 @@ class SecureRequestsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFF0FAFA),
+      color: AppColors.primarySurface,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: () => context.push(const SecureClassRequestsView()),

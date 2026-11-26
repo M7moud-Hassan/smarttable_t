@@ -317,8 +317,13 @@ class AttendanceBehaviorNotifier
           ? attendanceNoteCodes
           : state.filters?.noteCodes ?? const [],
       selectedDate: attendance.date,
-      selectedBehaviorNoteId:
-          notes.isEmpty ? null : state.selectedBehaviorNoteId ?? notes.first.id,
+      selectedBehaviorNoteId: notes.any(
+        (note) => note.id == state.selectedBehaviorNoteId,
+      )
+          ? state.selectedBehaviorNoteId
+          : notes.isEmpty
+              ? null
+              : notes.first.id,
       loading: false,
       saving: false,
       errorMessage: null,
@@ -536,6 +541,7 @@ class AttendanceBehaviorNotifier
   }
 
   void toggleBehaviorStudent(int studentId) {
+    if (state.loading || state.saving) return;
     final student = _studentById(studentId);
     if (student == null) return;
     final selected = {...state.selectedBehaviorIds};
@@ -546,6 +552,7 @@ class AttendanceBehaviorNotifier
   }
 
   void toggleAllBehaviorStudents(bool selected) {
+    if (state.loading || state.saving) return;
     final assignableStudentIds =
         state.students.map((student) => student.id).toSet();
     state = state.copyWith(
@@ -554,6 +561,7 @@ class AttendanceBehaviorNotifier
   }
 
   void selectBehaviorNote(int noteId) {
+    if (state.loading || state.saving) return;
     state = state.copyWith(selectedBehaviorNoteId: noteId);
   }
 
@@ -563,9 +571,12 @@ class AttendanceBehaviorNotifier
     final date = state.selectedDate;
     final contextRevision = _contextRevision;
     final noteId = state.selectedBehaviorNoteId;
-    if (classId == null ||
+    if (state.loading ||
+        state.saving ||
+        classId == null ||
         session == null ||
         noteId == null ||
+        !state.behaviorNotes.any((note) => note.id == noteId) ||
         state.selectedBehaviorIds.isEmpty) {
       return;
     }
@@ -605,6 +616,7 @@ class AttendanceBehaviorNotifier
     required Iterable<int> studentIds,
     required int noteId,
   }) async {
+    if (state.loading || state.saving) return;
     final classId = state.selectedClassId;
     final session = state.selectedSession;
     final date = state.selectedDate;
@@ -653,6 +665,7 @@ class AttendanceBehaviorNotifier
     required int studentId,
     required List<int> noteIds,
   }) async {
+    if (state.loading || state.saving) return;
     final student = _studentById(studentId);
     if (student == null ||
         student.behaviorRecordId == null ||
@@ -667,6 +680,7 @@ class AttendanceBehaviorNotifier
   }
 
   Future<void> deleteStudentBehaviorRecord(int studentId) async {
+    if (state.loading || state.saving) return;
     final student = _studentById(studentId);
     final recordId = student?.behaviorRecordId;
     final classId = state.selectedClassId;

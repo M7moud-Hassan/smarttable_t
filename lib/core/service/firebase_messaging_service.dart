@@ -18,6 +18,16 @@ Future<void> _handleBackgroundMessage(RemoteMessage message) async {
 
 class FirebaseMessagingService {
   FirebaseMessagingService();
+  static const _classReminderPrefix = 'classReminder:';
+  static final _legacyClassReminderPayload = RegExp(
+    r'^\{className: [\s\S]*, desc: [\s\S]*, dayOfWeek: [1-7], time: \d{2}:\d{2}\}$',
+  );
+
+  bool _isClassReminder(String? payload) =>
+      payload != null &&
+      (payload.startsWith(_classReminderPrefix) ||
+          _legacyClassReminderPayload.hasMatch(payload));
+
   final _firebaseMessaging = FirebaseMessaging.instance;
 
   final _androidChannel = const AndroidNotificationChannel(
@@ -150,13 +160,7 @@ class FirebaseMessagingService {
   void _onForegroundMessageSelected(NotificationResponse response) {
     final payload = response.payload;
     if (payload == null) return;
-    // Check if this is a class reminder notification (which won't have JSON payload)
-    if (payload.startsWith('classReminder:')) {
-      // Handle class reminder notification tap
-      final classInfo = payload.substring('classReminder:'.length);
-      ;
-      return;
-    }
+    if (_isClassReminder(payload)) return;
 
     try {
       // Handle Firebase notification
@@ -303,18 +307,19 @@ class FirebaseMessagingService {
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
-        payload: {
-          'className': className,
-          'desc': desc,
-          'dayOfWeek': dayOfWeek.toString(),
-          'time': formattedTime,
-        }.toString(), // Pass the payload as a string
+        payload: '$_classReminderPrefix${jsonEncode({
+              'className': className,
+              'desc': desc,
+              'dayOfWeek': dayOfWeek.toString(),
+              'time': formattedTime,
+            })}',
       );
 
       if (kDebugMode)
         log('Successfully scheduled class reminder for $className on $dayName at $formattedTime');
     } catch (e) {
       if (kDebugMode) log('Error scheduling notification: $e');
+      rethrow;
     }
   }
 
@@ -332,9 +337,8 @@ class FirebaseMessagingService {
     if (kDebugMode)
       log('Cancelling all class reminders. Found ${pendingNotifications.length} pending notifications');
 
-    // Filter for class reminder IDs (assuming you use a specific ID range for class reminders)
     for (var notification in pendingNotifications) {
-      if (notification.id >= 1000 && notification.id < 2000) {
+      if (_isClassReminder(notification.payload)) {
         await _localNotifications.cancel(notification.id);
         if (kDebugMode)
           log('Cancelled class reminder: ${notification.id}, ${notification.title}');

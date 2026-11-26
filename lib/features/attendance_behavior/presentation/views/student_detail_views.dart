@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
@@ -148,7 +149,7 @@ class _AttendanceDayCard extends StatelessWidget {
                 padding: const EdgeInsets.all(13),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  border: Border.all(color: const Color(0xFFE2EAEA)),
+                  border: Border.all(color: AppColors.border),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Column(
@@ -214,7 +215,7 @@ class _AttendanceDayCard extends StatelessWidget {
                         entry.note.isNotEmpty) ...[
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 10),
-                        child: Divider(height: 1, color: Color(0xFFE9EEEE)),
+                        child: Divider(height: 1, color: AppColors.divider),
                       ),
                       Wrap(
                         spacing: 8,
@@ -238,7 +239,7 @@ class _AttendanceDayCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 13,
                               height: 1.6,
-                              color: Color(0xFF58656B),
+                              color: AppColors.textSecondary,
                             )),
                       ],
                     ],
@@ -262,7 +263,7 @@ class _HistoryDetailTag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: const Color(0xFFF0F7F7),
+          color: AppColors.primarySurface,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text.rich(
@@ -385,7 +386,7 @@ class _BehaviorHistoryCard extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF8ED),
+              color: AppColors.warningSurface,
               borderRadius: BorderRadius.circular(13),
             ),
             child: Icon(
@@ -624,7 +625,7 @@ class _TakeStudentActionViewState extends ConsumerState<TakeStudentActionView> {
                                 border: Border.all(
                                   color: selected == option.value
                                       ? AppColors.primaryColor
-                                      : const Color(0xFFB8B8B8),
+                                      : AppColors.textDisabled,
                                 ),
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -677,9 +678,7 @@ class _TakeStudentActionViewState extends ConsumerState<TakeStudentActionView> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
       return;
     }
     if (!mounted) return;
@@ -720,18 +719,7 @@ class _PeriodSelector extends StatelessWidget {
           child: SlidingDropdown<String>(
             value: value,
             menuMaxHeight: 200,
-            decoration: InputDecoration(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(color: Color(0xFF999999)),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(color: Color(0xFF999999)),
-              ),
-            ),
+            decoration: const InputDecoration(),
             items: options.entries
                 .map(
                   (entry) => DropdownMenuItem(
@@ -826,7 +814,7 @@ class FeatureSuccessView extends StatelessWidget {
                   width: 150,
                   height: 150,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFD9FAFA),
+                    color: AppColors.primarySurfaceStrong,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

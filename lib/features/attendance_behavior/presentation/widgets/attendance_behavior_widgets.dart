@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/widgets/app_feature_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
@@ -7,14 +8,14 @@ const Color attendanceRed = Color(0xFFF04444);
 const Color attendanceAmber = Color(0xFFFFB400);
 const Color attendanceNavy = Color(0xFF243680);
 const Color behaviorOrange = Color(0xFFFF6F0F);
-const Color panelBackground = Color(0xFFF7F5F5);
+const Color panelBackground = AppColors.surfaceMuted;
 
 Color attendanceStatusColor(AttendanceStatus status) => switch (status) {
       AttendanceStatus.present => attendanceGreen,
       AttendanceStatus.absent => attendanceRed,
       AttendanceStatus.late => attendanceAmber,
       AttendanceStatus.excused => attendanceNavy,
-      AttendanceStatus.notRecorded => const Color(0xFF7A7A7A),
+      AttendanceStatus.notRecorded => AppColors.textMuted,
     };
 
 IconData behaviorIcon(String key) => switch (key) {
@@ -33,44 +34,12 @@ Color behaviorNoteColor(BehaviorNoteModel note) {
   return note.iconKey == 'like' ? attendanceNavy : attendanceGreen;
 }
 
-class FeatureTitleAppBar extends StatelessWidget
-    implements PreferredSizeWidget {
+class FeatureTitleAppBar extends AppFeatureAppBar {
   const FeatureTitleAppBar({
     super.key,
-    required this.title,
-    this.action,
+    required super.title,
+    super.action,
   });
-
-  final String title;
-  final Widget? action;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      centerTitle: true,
-      title: Text(
-        title,
-        style: const TextStyle(
-          color: AppColors.secondryColor,
-          fontSize: 22,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      actions: action == null
-          ? null
-          : [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 12),
-                child: action,
-              ),
-            ],
-    );
-  }
 }
 
 class FeatureSegmentedControl extends StatelessWidget {
@@ -146,7 +115,7 @@ class LessonContextHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FCFC),
+        color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -199,7 +168,7 @@ class _ContextItem extends StatelessWidget {
         const SizedBox(height: 3),
         Text(
           label,
-          style: const TextStyle(color: Color(0xFF686868), fontSize: 11),
+          style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
         ),
         Text(
           value,
@@ -223,7 +192,7 @@ class StudentAvatar extends StatelessWidget {
     final initials = parts.take(2).map((part) => part[0]).join();
     return CircleAvatar(
       radius: radius,
-      backgroundColor: const Color(0xFFE4F7F7),
+      backgroundColor: AppColors.primarySurfaceStrong,
       child: Text(
         initials,
         style: TextStyle(
@@ -284,7 +253,7 @@ class StudentSummaryCard extends StatelessWidget {
                           Text(
                             student.className,
                             style: const TextStyle(
-                              color: Color(0xFF747474),
+                              color: AppColors.textMuted,
                               fontSize: 12,
                             ),
                           ),
@@ -306,7 +275,7 @@ class StudentSummaryCard extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0FCFC),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
@@ -325,7 +294,7 @@ class StudentSummaryCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF3B858B),
+                          color: AppColors.secondryColor,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -469,7 +438,7 @@ class ClassroomStudentCard extends StatelessWidget {
     return Opacity(
       opacity: enabled ? 1 : .48,
       child: Material(
-        color: selected ? const Color(0xFFF0FCFC) : Colors.white,
+        color: selected ? AppColors.primarySurface : Colors.white,
         elevation: selected ? 0 : 2,
         shadowColor: Colors.black.withValues(alpha: .12),
         borderRadius: BorderRadius.circular(18),
@@ -545,7 +514,7 @@ class PointBadge extends StatelessWidget {
         ? attendanceGreen
         : points < 0
             ? attendanceRed
-            : const Color(0xFF777777);
+            : AppColors.textMuted;
     final label = points > 0 ? '+$points' : '$points';
     return Container(
       constraints: const BoxConstraints(minWidth: 34),
@@ -645,11 +614,7 @@ class SearchField extends StatelessWidget {
                 icon: const Icon(Icons.close_rounded),
               ),
         filled: true,
-        fillColor: const Color(0xFFF6F6F6),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
+        fillColor: AppColors.surfaceMuted,
       ),
     );
   }
@@ -669,9 +634,9 @@ class PrimaryActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: double.infinity,
-      height: 54,
+      constraints: const BoxConstraints(minHeight: 54),
       child: ElevatedButton.icon(
         onPressed: onPressed,
         icon: icon == null ? const SizedBox.shrink() : Icon(icon),

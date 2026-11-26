@@ -3,10 +3,14 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/features/school_table/data/models/lesson_model.dart';
+import 'package:smart_table_app/features/school_table/presentation/views/lesson_achievement_view.dart';
 import 'package:smart_table_app/features/school_table/presentation/widgets/lesson_actions_bottom_sheet.dart';
 import 'package:smart_table_app/features/home/providers/home_menu_provider.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/keys_enums.dart';
+import '../../../../core/providers/request_response_provider.dart';
+import '../../../../core/providers/teacher_review_provider.dart';
 import '../../../../core/widgets/loading_widget.dart';
 import '../../../school_table/presentation/widgets/days_list_widget.dart';
 import '../../../school_table/providers/days_provider.dart';
@@ -121,7 +125,7 @@ class WaitingClassesView extends ConsumerWidget {
             "سيتم إشعارك إذا تم إضافة حصص إنتظار لجدولك",
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Color(0xFF1E2F38), // Dark color from design
+              color: AppColors.textPrimary, // Dark color from design
               fontSize: 18,
               fontWeight: FontWeight.bold,
               height: 1.4,
@@ -134,6 +138,7 @@ class WaitingClassesView extends ConsumerWidget {
 
   Widget _buildPopulatedState(
       BuildContext context, WidgetRef ref, List<LessonModel> waitingClasses) {
+    final viewContext = context;
     final String teacherName =
         ref.watch(homeMenuProvider).value?.welcome.teacherName ?? "";
 
@@ -180,10 +185,46 @@ class WaitingClassesView extends ConsumerWidget {
               lesson: lesson,
               index: index,
               teacherName: teacherName,
+              onConfirm: () => _confirmWaitingClass(viewContext, ref, lesson),
             );
           },
         ),
       ],
+    );
+  }
+
+  Future<void> _confirmWaitingClass(
+      BuildContext context, WidgetRef ref, LessonModel lesson) async {
+    final waitingClassId = lesson.confirmationId;
+    if (waitingClassId == null) return;
+    final confirmed = await ref
+        .read(waitingClassNotifierProvider.notifier)
+        .acceptWaitingClass(waitingClassId);
+    if (!confirmed || !context.mounted) return;
+
+    // Only ask after the refreshed waiting list is ready.
+    try {
+      await ref.read(waitingClassProvider.future);
+    } on Exception {
+      return;
+    }
+    if (!context.mounted) return;
+
+    final review = ref.read(teacherReviewProvider);
+    await review.recordActiveDay();
+    await review.maybeRequestReview(
+      confirmedWaitingClass: true,
+      canPresent: () {
+        if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) {
+          return false;
+        }
+        final waitingClasses = ref.read(waitingClassProvider);
+        final request = ref.read(requestResponseProvider);
+        return waitingClasses.asData != null &&
+            !waitingClasses.isLoading &&
+            !request.isLoading &&
+            request.state != RequestResponseState.error;
+      },
     );
   }
 
@@ -198,13 +239,41 @@ class WaitingClassCard extends ConsumerWidget {
   final LessonModel lesson;
   final int index;
   final String teacherName;
+  final VoidCallback onConfirm;
 
   const WaitingClassCard({
     super.key,
     required this.lesson,
     required this.index,
     required this.teacherName,
+    required this.onConfirm,
   });
+
+  void _showDetails(BuildContext context, WidgetRef ref) {
+    showLessonDetailsBottomSheet(
+      context,
+      ref,
+      lesson,
+      teacherName,
+      onRecordAchievement: lesson.canRecordAchievement
+          ? () => _recordAchievement(context)
+          : null,
+    );
+  }
+
+  Future<void> _recordAchievement(BuildContext context) async {
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => LessonAchievementView(
+          lesson: lesson,
+          initialDate: lesson.date,
+        ),
+      ),
+    );
+    if (saved == true && context.mounted) {
+      context.showSnackbarSuccess('تم حفظ إنجاز الحصة بنجاح');
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -230,8 +299,7 @@ class WaitingClassCard extends ConsumerWidget {
       child: Column(
         children: [
           GestureDetector(
-            onTap: () =>
-                showLessonDetailsBottomSheet(context, ref, lesson, teacherName),
+            onTap: () => _showDetails(context, ref),
             child: SizedBox(
               height: 95,
               child: Row(
@@ -251,7 +319,7 @@ class WaitingClassCard extends ConsumerWidget {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E3A5F),
+                        color: AppColors.secondryColor,
                       ),
                     ),
                   ),
@@ -271,7 +339,7 @@ class WaitingClassCard extends ConsumerWidget {
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: isConfirmed
-                                ? const Color(0xFF1E3A5F)
+                                ? AppColors.secondryColor
                                 : const Color(0xFFE7581F),
                           ),
                         ),
@@ -309,6 +377,11 @@ class WaitingClassCard extends ConsumerWidget {
               ),
             ),
           ),
+          if (isConfirmed)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: _ConfirmationStatus(confirmedAt: lesson.confirmedAt),
+            ),
           if (!isConfirmed) ...[
             const Divider(height: 1, thickness: 0.5),
             Padding(
@@ -317,8 +390,7 @@ class WaitingClassCard extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () => showLessonDetailsBottomSheet(
-                          context, ref, lesson, teacherName),
+                      onPressed: () => _showDetails(context, ref),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
                         foregroundColor: AppColors.primaryColor,
@@ -338,11 +410,8 @@ class WaitingClassCard extends ConsumerWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
-                        ref
-                            .read(waitingClassNotifierProvider.notifier)
-                            .acceptWaitingClass(lesson.confirmLink);
-                      },
+                      onPressed:
+                          lesson.confirmationId == null ? null : onConfirm,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primaryColor,
                         foregroundColor: Colors.white,
@@ -364,6 +433,40 @@ class WaitingClassCard extends ConsumerWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _ConfirmationStatus extends StatelessWidget {
+  const _ConfirmationStatus({required this.confirmedAt});
+
+  final DateTime? confirmedAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final timestamp = confirmedAt?.toLocal();
+    final localizations = MaterialLocalizations.of(context);
+    final date =
+        timestamp == null ? null : localizations.formatCompactDate(timestamp);
+    final time = timestamp == null
+        ? null
+        : localizations.formatTimeOfDay(
+            TimeOfDay.fromDateTime(timestamp),
+            alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+          );
+
+    return Row(
+      children: [
+        const Icon(Icons.check_circle_outline,
+            color: AppColors.primaryColor, size: 18),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            timestamp == null ? 'تم التأكيد' : 'تم التأكيد • $date $time',
+            style: const TextStyle(color: AppColors.primaryColor),
+          ),
+        ),
+      ],
     );
   }
 }

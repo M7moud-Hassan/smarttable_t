@@ -114,7 +114,7 @@ class _AdministrativeActionsNotice extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 68),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF3F3),
+        color: AppColors.errorSurface,
         borderRadius: BorderRadius.circular(9),
         border: Border.all(color: const Color(0xFFFF3038), width: 1.3),
       ),
@@ -181,7 +181,7 @@ class _AdministrativeActionCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFF222222),
+                          color: AppColors.textPrimary,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                         ),
@@ -190,7 +190,7 @@ class _AdministrativeActionCard extends StatelessWidget {
                       Text(
                         action.date,
                         style: const TextStyle(
-                          color: Color(0xFF111111),
+                          color: AppColors.textPrimary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
@@ -202,7 +202,7 @@ class _AdministrativeActionCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: Color(0xFF565656),
+                            color: AppColors.textSecondary,
                             fontSize: 12.5,
                             fontWeight: FontWeight.w500,
                           ),

@@ -22,7 +22,11 @@ class Endpoints {
       'teacher-mobile/v2/lesson-achievements/';
   static String lessonAchievement(int achievementId) =>
       'teacher-mobile/v2/lesson-achievements/$achievementId/';
+  static const String absenceRequests = 'teacher-mobile/v2/absence-requests/';
+  static String absenceRequest(int requestId) => '$absenceRequests$requestId/';
   static const String waitingClasses = 'teacher-mobile/v2/waiting-classes/';
+  static String confirmWaitingClass(int waitingClassId) =>
+      '$waitingClasses$waitingClassId/confirm/';
   static String secureClassSubstitutes(int cellNumber) =>
       'teacher-mobile/v2/secure-class/lessons/$cellNumber/substitutes/';
   static const String secureClassRequests =

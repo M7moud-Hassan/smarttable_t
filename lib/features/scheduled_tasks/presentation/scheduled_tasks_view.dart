@@ -154,7 +154,7 @@ class ScheduledTasksView extends ConsumerWidget {
                         Text(
                           task.details,
                           style: context.textTheme.titleSmall!.copyWith(
-                            color: const Color(0xFF001C3F),
+                            color: AppColors.secondryColor,
                             fontWeight: FontWeight.w800,
                             fontSize: 14,
                           ),
@@ -180,7 +180,7 @@ class ScheduledTasksView extends ConsumerWidget {
                         Text(
                           date,
                           style: context.textTheme.titleSmall!.copyWith(
-                            color: const Color(0xFF001C3F),
+                            color: AppColors.secondryColor,
                             fontWeight: FontWeight.w800,
                             fontSize: 14,
                           ),

@@ -23,6 +23,9 @@ class WaitingClasessRepository {
     final response = await _apiService.get(
       Endpoints.waitingClasses,
     );
+    if (response.success != true) {
+      throw ServerException(response.message ?? 'تعذر تحميل حصص الانتظار');
+    }
     return List<LessonModel>.from(
         response.data.map((x) => LessonModel.fromJson(x)));
   }
@@ -61,7 +64,7 @@ class WaitingClasessRepository {
       if (note != null && note.isNotEmpty) 'note': note,
     });
 
-    if (response.success!) {
+    if (response.success == true) {
       return;
     }
 

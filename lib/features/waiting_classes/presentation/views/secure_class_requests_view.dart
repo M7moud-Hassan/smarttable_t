@@ -5,6 +5,7 @@ import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:smart_table_app/core/widgets/confirm_dialog_widget.dart';
 import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/loading_widget.dart';
+import 'package:smart_table_app/core/widgets/status_filter_chips.dart';
 import 'package:smart_table_app/features/waiting_classes/data/models/secure_class_request_model.dart';
 import 'package:smart_table_app/features/waiting_classes/providers/waiting_class_notifier.dart';
 import 'package:smart_table_app/features/waiting_classes/providers/waiting_class_provider.dart';
@@ -17,7 +18,7 @@ class SecureClassRequestsView extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFA),
+        backgroundColor: AppColors.surfaceMuted,
         appBar: AppBar(
           backgroundColor: Colors.white,
           elevation: 0,
@@ -211,38 +212,10 @@ class _StatusFilter extends StatelessWidget {
           ]
         : _statuses;
 
-    return Container(
-      color: Colors.white,
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(
-          children: [
-            for (final status in statuses) ...[
-              ChoiceChip(
-                label: Text(status.$2),
-                selected: selectedStatus == status.$1,
-                selectedColor: AppColors.primaryColor.withValues(alpha: 0.18),
-                side: BorderSide(
-                  color: selectedStatus == status.$1
-                      ? AppColors.primaryColor
-                      : Colors.grey.shade300,
-                ),
-                labelStyle: TextStyle(
-                  color: selectedStatus == status.$1
-                      ? AppColors.secondryColor
-                      : Colors.grey.shade700,
-                  fontWeight: FontWeight.bold,
-                ),
-                onSelected: (_) => onSelected(status.$1),
-              ),
-              const SizedBox(width: 8),
-            ],
-          ],
-        ),
-      ),
+    return StatusFilterChips<String?>(
+      options: statuses,
+      selectedStatus: selectedStatus,
+      onSelected: onSelected,
     );
   }
 }
@@ -298,7 +271,7 @@ class _RequestCard extends StatelessWidget {
                   child: Text(
                     lesson.subject.isEmpty ? 'حصة دراسية' : lesson.subject,
                     style: context.textTheme.titleMedium?.copyWith(
-                      color: const Color(0xFF1E3A5F),
+                      color: AppColors.secondryColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -577,7 +550,6 @@ class _RejectRequestDialogState extends State<_RejectRequestDialog> {
           decoration: const InputDecoration(
             labelText: 'سبب الرفض',
             hintText: 'اكتب سبب الرفض هنا',
-            border: OutlineInputBorder(),
           ),
           validator: (value) =>
               value == null || value.trim().isEmpty ? 'سبب الرفض مطلوب' : null,
@@ -594,7 +566,7 @@ class _RejectRequestDialogState extends State<_RejectRequestDialog> {
             Navigator.pop(context, _reasonController.text.trim());
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFC44738),
+            backgroundColor: AppColors.error,
             foregroundColor: Colors.white,
           ),
           child: const Text('تأكيد الرفض'),
@@ -661,11 +633,11 @@ Color _statusColor(String status) {
     case 'confirmed':
       return const Color(0xFF27966A);
     case 'rejected':
-      return const Color(0xFFC44738);
+      return AppColors.error;
     case 'cancelled':
       return Colors.grey;
     default:
-      return const Color(0xFFB7791F);
+      return AppColors.warning;
   }
 }
 

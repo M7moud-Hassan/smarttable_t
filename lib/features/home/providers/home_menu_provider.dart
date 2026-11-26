@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:smart_table_app/core/providers/teacher_review_provider.dart';
 import 'package:smart_table_app/features/home/data/models/home_data_model.dart';
 import 'package:smart_table_app/features/home/data/models/menu_data_model.dart';
 import 'package:smart_table_app/features/home/data/repositories/home_repo.dart';
 
 final homeMenuProvider = FutureProvider<HomeDataModel>((ref) async {
+  final review = ref.read(teacherReviewProvider);
   final apiResponse = await ref.read(homeRepoProvider).getHomeMenues();
+  unawaited(review.recordActiveDay());
   return HomeDataModel(
     welcome: apiResponse.welcome,
     menus: [
@@ -62,6 +67,16 @@ final homeMenuProvider = FutureProvider<HomeDataModel>((ref) async {
         description: "",
         isActive: true,
         displayOrder: 5,
+      ),
+
+      MenuDataModel(
+        id: 15,
+        image: "",
+        title: "طلبات الغياب",
+        key: "absence_requests",
+        description: "",
+        isActive: true,
+        displayOrder: 7,
       ),
 
       // Administrative Follow-up Tab (Tab 1)

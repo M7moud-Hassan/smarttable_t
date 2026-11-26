@@ -111,10 +111,6 @@ class _TeacherPreferencesViewState
                                     contentPadding: const EdgeInsets.symmetric(
                                       vertical: 8,
                                     ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide.none,
-                                    ),
                                   ),
                                 ),
                               ),
@@ -459,7 +455,7 @@ class _PreferenceExpansionCardState extends State<_PreferenceExpansionCard> {
                         child: Text(
                           widget.preference.className,
                           style: const TextStyle(
-                            color: Color(0xFF263637),
+                            color: AppColors.textPrimary,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                           ),
@@ -470,7 +466,7 @@ class _PreferenceExpansionCardState extends State<_PreferenceExpansionCard> {
                         turns: _isExpanded ? 0.5 : 0,
                         child: const Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: Color(0xFF263637),
+                          color: AppColors.textPrimary,
                           size: 20,
                         ),
                       ),
@@ -505,7 +501,7 @@ class _PreferenceExpansionCardState extends State<_PreferenceExpansionCard> {
                               child: Text(
                                 '•  $subject',
                                 style: const TextStyle(
-                                  color: Color(0xFF303738),
+                                  color: AppColors.textPrimary,
                                   fontSize: 15,
                                   height: 1.35,
                                   fontWeight: FontWeight.w500,
@@ -586,7 +582,7 @@ class _ClassRegistrationList extends StatelessWidget {
             'اختر الفصول المفضلة لتدريس موادها',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Color(0xFF2E3738),
+              color: AppColors.textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -620,7 +616,7 @@ class _ClassRegistrationList extends StatelessWidget {
                   child: Text(
                     classOption.name,
                     style: const TextStyle(
-                      color: Color(0xFF2E3738),
+                      color: AppColors.textPrimary,
                       fontSize: 15.5,
                       fontWeight: FontWeight.w600,
                     ),
@@ -674,7 +670,7 @@ class _EmptyPreferencesState extends StatelessWidget {
               isSearching ? 'لا توجد نتائج مطابقة' : 'لا يوجد بيانات للعرض',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: Color(0xFF292E2F),
+                color: AppColors.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),

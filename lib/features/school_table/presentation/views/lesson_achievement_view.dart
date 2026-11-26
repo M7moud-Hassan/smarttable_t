@@ -6,7 +6,11 @@ import 'package:smart_table_app/core/utils/exceptions.dart';
 import 'package:smart_table_app/core/widgets/app_button.dart';
 import 'package:smart_table_app/features/school_table/data/models/lesson_achievement_model.dart';
 import 'package:smart_table_app/features/school_table/data/models/lesson_model.dart';
+import 'package:smart_table_app/features/home/providers/home_menu_provider.dart';
 import 'package:smart_table_app/features/school_table/providers/lesson_achievement_provider.dart';
+import 'package:smart_table_app/features/school_table/providers/master_table_provider.dart';
+import 'package:smart_table_app/features/school_table/providers/teacher_table_provider.dart';
+import 'package:smart_table_app/features/waiting_classes/providers/waiting_class_provider.dart';
 
 final _demoAchievementsProvider = StateProvider<Map<String, LessonAchievement>>(
   (ref) => {},
@@ -132,6 +136,7 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
                 hint: 'اكتب ما تم شرحه وإنجازه في الحصة',
                 controller: _achievementController,
                 enabled: canEdit,
+                maxLength: 5000,
                 requiredMessage: 'يرجى كتابة إنجاز الحصة',
               ),
               const SizedBox(height: 18),
@@ -141,7 +146,7 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
                 hint: 'اكتب الواجب المطلوب من الطلاب',
                 controller: _homeworkController,
                 enabled: canEdit,
-                requiredMessage: 'يرجى كتابة الواجب المنزلي',
+                maxLength: 2000,
               ),
               const SizedBox(height: 18),
               _LessonTextField(
@@ -150,7 +155,7 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
                 hint: 'أضف أي ملاحظات (اختياري)',
                 controller: _notesController,
                 enabled: canEdit,
-                isRequired: false,
+                maxLength: 255,
               ),
             ],
           ),
@@ -226,7 +231,7 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
   }
 
   Future<void> _loadExistingAchievement() async {
-    final cellNumber = widget.lesson.cellNumber;
+    final cellNumber = widget.lesson.achievementCellNumber;
     final date = _selectedDate;
     if (cellNumber == null) return;
 
@@ -281,7 +286,7 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
     FocusManager.instance.primaryFocus?.unfocus();
     if (_formKey.currentState?.validate() != true) return;
 
-    final cellNumber = widget.lesson.cellNumber;
+    final cellNumber = widget.lesson.achievementCellNumber;
     if (cellNumber == null) {
       context.showSnackbarError('لا يوجد رقم خلية لهذه الحصة');
       return;
@@ -318,6 +323,12 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
 
     if (!mounted) return;
     if (success) {
+      if (widget.lesson.isWaiting) {
+        ref.invalidate(waitingClassProvider);
+        ref.invalidate(teacherTableProvider);
+        ref.invalidate(masterTableProvider);
+        ref.invalidate(homeMenuProvider);
+      }
       Navigator.of(context).pop(true);
       return;
     }
@@ -515,7 +526,7 @@ class _LessonTextField extends StatelessWidget {
     required this.hint,
     required this.controller,
     required this.enabled,
-    this.isRequired = true,
+    required this.maxLength,
     this.requiredMessage,
   });
 
@@ -523,7 +534,7 @@ class _LessonTextField extends StatelessWidget {
   final String hint;
   final TextEditingController controller;
   final bool enabled;
-  final bool isRequired;
+  final int maxLength;
   final String? requiredMessage;
 
   @override
@@ -538,9 +549,9 @@ class _LessonTextField extends StatelessWidget {
           enabled: enabled,
           minLines: 3,
           maxLines: 5,
-          maxLength: 500,
+          maxLength: maxLength,
           textInputAction: TextInputAction.newline,
-          validator: isRequired
+          validator: requiredMessage != null
               ? (value) =>
                   value == null || value.trim().isEmpty ? requiredMessage : null
               : null,
@@ -573,28 +584,5 @@ class _FieldLabel extends StatelessWidget {
 }
 
 InputDecoration _inputDecoration() {
-  return InputDecoration(
-    filled: true,
-    fillColor: Colors.white,
-    hintStyle: const TextStyle(
-      color: AppColors.textGrayColor,
-      fontSize: 13,
-    ),
-    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(color: AppColors.grayBordredColor),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(color: AppColors.grayBordredColor),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(
-        color: AppColors.primaryColor,
-        width: 1.2,
-      ),
-    ),
-  );
+  return const InputDecoration();
 }

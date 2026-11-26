@@ -1,3 +1,6 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
+import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
+import 'package:smart_table_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/utils/student_name_formatter.dart';
@@ -98,8 +101,8 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
     }
   }
 
-  static const _teal = Color(0xFF259CA6);
-  static const _ink = Color(0xFF213D46);
+  static const _teal = AppColors.secondryColor;
+  static const _ink = AppColors.textPrimary;
 
   void _toggle(TeacherToolStudent student) {
     if (_started) {
@@ -107,8 +110,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
       return;
     }
     if (!_selected.contains(student.id) && _selected.length >= 6) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('يمكن اختيار ٦ طلاب كحد أقصى')));
+      context.showSnackbarWarning('يمكن اختيار ٦ طلاب كحد أقصى');
       return;
     }
     setState(() {
@@ -122,7 +124,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF5F9FA),
+        backgroundColor: AppColors.surfaceMuted,
         appBar: const TeacherToolsAppBar(title: 'السؤال السريع'),
         body: _error != null
             ? TeacherToolsLoadError(message: _error!, onRetry: _load)
@@ -187,7 +189,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
         decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2ECEE))),
+            border: Border.all(color: AppColors.border)),
         child: Row(children: [
           const Icon(Icons.school_outlined, color: _teal, size: 19),
           const SizedBox(width: 8),
@@ -199,7 +201,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                   overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 8),
           Text(_slot.apiDate.replaceAll('-', '/'),
-              style: const TextStyle(fontSize: 11, color: Color(0xFF73858B))),
+              style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
         ]),
       );
 
@@ -209,7 +211,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
           Container(
               padding: const EdgeInsets.all(9),
               decoration: BoxDecoration(
-                  color: const Color(0xFFE1F2F2),
+                  color: AppColors.primarySurfaceStrong,
                   borderRadius: BorderRadius.circular(12)),
               child: Icon(
                   finished
@@ -253,7 +255,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                     : 'اضغط اسم أول طالب يجيب لمنحه نقطة')
                 : 'اختر حتى ٦ طلاب، أو دع الاختيار لنا',
             style: const TextStyle(
-                fontSize: 12, height: 1.6, color: Color(0xFF73858B))),
+                fontSize: 12, height: 1.6, color: AppColors.textMuted)),
         if (finished && _game!.winnerIds.isNotEmpty)
           Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -269,7 +271,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
         decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFE2ECEE))),
+            border: Border.all(color: AppColors.border)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             const Icon(Icons.check_circle_outline, size: 17, color: _teal),
@@ -291,31 +293,26 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                       runSpacing: 8,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          decoration: BoxDecoration(
-                              color: const Color(0xFFF2F7F8),
-                              borderRadius: BorderRadius.circular(10)),
-                          child: DropdownButtonHideUnderline(
-                              child: DropdownButton<int>(
+                        SizedBox(
+                          width: 144,
+                          child: SlidingDropdown<int>(
                             value: _randomCount,
-                            isDense: true,
-                            style: const TextStyle(
-                                fontSize: 12,
-                                color: _ink,
-                                fontWeight: FontWeight.w700),
-                            borderRadius: BorderRadius.circular(12),
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            decoration: const InputDecoration(isDense: true),
                             items: [
                               for (final count in [2, 3, 4, 5, 6])
                                 DropdownMenuItem(
-                                    value: count, child: Text('$count طلاب'))
+                                  value: count,
+                                  child: Text('$count طلاب'),
+                                ),
                             ],
                             onChanged: _busy
                                 ? null
-                                : (value) =>
-                                    setState(() => _randomCount = value!),
-                          )),
+                                : (value) {
+                                    if (value != null) {
+                                      setState(() => _randomCount = value);
+                                    }
+                                  },
+                          ),
                         ),
                         TextButton.icon(
                             style: TextButton.styleFrom(
@@ -358,7 +355,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
           color: winner || leading
               ? const Color(0xFFFFF9EB)
               : selected
-                  ? const Color(0xFFE7F5F4)
+                  ? AppColors.primarySurface
                   : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
@@ -366,7 +363,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                   ? const Color(0xFFE9CC88)
                   : selected
                       ? _teal
-                      : const Color(0xFFE1EAED),
+                      : AppColors.border,
               width: selected ? 1.6 : 1),
         ),
         child: Material(
@@ -400,8 +397,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                                 selected
                                     ? Icons.check_circle_rounded
                                     : Icons.radio_button_unchecked_rounded,
-                                color:
-                                    selected ? _teal : const Color(0xFFCCDADD),
+                                color: selected ? _teal : AppColors.border,
                                 size: 21),
                           if (_started && !finished)
                             Icon(Icons.add_circle_outline_rounded,
@@ -439,7 +435,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                                 const Text('نقطة',
                                     style: TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF73858B))),
+                                        color: AppColors.textMuted)),
                               ]),
                           if (winner || leading)
                             Align(
@@ -459,7 +455,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
   Widget _footer() => Container(
         decoration: const BoxDecoration(
             color: Colors.white,
-            border: Border(top: BorderSide(color: Color(0xFFE2ECEE)))),
+            border: Border(top: BorderSide(color: AppColors.border))),
         child: SafeArea(
           top: false,
           minimum: const EdgeInsets.fromLTRB(20, 14, 20, 16),
@@ -484,7 +480,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
                   style: FilledButton.styleFrom(
                       backgroundColor: _teal,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: const Color(0xFFDBE7E9),
+                      disabledBackgroundColor: AppColors.border,
                       padding: const EdgeInsets.symmetric(
                           vertical: 15, horizontal: 16),
                       shape: RoundedRectangleBorder(
@@ -507,8 +503,8 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
       OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
             foregroundColor: _ink,
-            backgroundColor: const Color(0xFFF7FAFB),
-            side: const BorderSide(color: Color(0xFFE0EAED)),
+            backgroundColor: AppColors.surfaceMuted,
+            side: const BorderSide(color: AppColors.border),
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

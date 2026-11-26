@@ -164,6 +164,7 @@ class DashedBorderTable extends ConsumerWidget {
               maxLines: 1,
               minFontSize: 9,
               textAlign: TextAlign.center,
+              textDirection: TextDirection.ltr,
               style: const TextStyle(
                 fontSize: 10,
                 color: AppColors.primaryColor,
@@ -263,8 +264,8 @@ class DashedBorderTable extends ConsumerWidget {
     bool isHighlighted, {
     required double height,
   }) {
-    const assignedWaitingColor = Color(0xFFC44738);
-    const availableWaitingColor = Color(0xFFB7791F);
+    const assignedWaitingColor = AppColors.error;
+    const availableWaitingColor = AppColors.warning;
     final isAssignedWaiting = lesson.isWaiting;
     final isAvailableWaiting = lesson.isWaitingSlot && !lesson.isWaiting;
     final foregroundColor = isAssignedWaiting
@@ -284,10 +285,30 @@ class DashedBorderTable extends ConsumerWidget {
         ? [lesson.compactTitle, if (isAssignedWaiting) 'اضغط للتفاصيل']
             .join('\n')
         : [if (classroom.isNotEmpty) classroom, lesson.compactTitle].join('\n');
+    final time = lesson.displayTimeText;
+    final showTime = time.isNotEmpty &&
+        !headerClassTimes.containsKey(
+          lesson.classNumberText,
+        );
+    final title = AutoSizeText(
+      displayText,
+      maxLines: 2,
+      minFontSize: 10,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 14,
+        color: foregroundColor,
+      ),
+    );
 
     final cell = Container(
       height: height,
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.symmetric(
+        horizontal: showTime ? 3 : 8,
+        vertical: showTime && height < 56 ? 2 : 8,
+      ),
       decoration: BoxDecoration(
         color: backgroundColor,
         border: Border.all(
@@ -295,17 +316,25 @@ class DashedBorderTable extends ConsumerWidget {
         ),
       ),
       alignment: Alignment.center,
-      child: AutoSizeText(
-        displayText,
-        maxLines: 2,
-        minFontSize: 10,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          fontSize: 14,
-          color: foregroundColor,
-        ),
-      ),
+      child: showTime
+          ? Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(child: title),
+                Flexible(
+                  child: AutoSizeText(
+                    time,
+                    maxLines: 2,
+                    minFontSize: 8,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 10, color: foregroundColor),
+                  ),
+                ),
+              ],
+            )
+          : title,
     );
 
     if (lesson.contentLines.isEmpty) return cell;

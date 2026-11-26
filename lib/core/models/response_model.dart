@@ -41,11 +41,17 @@ class ResponseModel {
   static String? _extractMessage(Map<String, dynamic> json) {
     for (final key in const [
       'message',
+      'msg',
       'error',
       'detail',
       'errors',
       'photo',
       'non_field_errors',
+      'achievement',
+      'homework',
+      'notes',
+      'cell_number',
+      'date',
     ]) {
       final message = _messageFromValue(json[key]);
       if (message != null) return message;

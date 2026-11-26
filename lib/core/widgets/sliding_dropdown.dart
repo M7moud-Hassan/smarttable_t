@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../constants/constants.dart';
+
 /// A dropdown whose options expand below the field while keeping the field
 /// visible. The expanded options participate in layout and push following
 /// content down instead of covering it.
@@ -76,16 +78,25 @@ class _SlidingDropdownState<T> extends State<SlidingDropdown<T>> {
             color: Colors.transparent,
             child: InkWell(
               onTap: enabled ? _toggle : null,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppDimensions.controlRadius),
               child: InputDecorator(
                 isEmpty: selectedItem == null,
                 isFocused: _expanded,
-                decoration: widget.decoration.copyWith(enabled: enabled),
+                decoration: widget.decoration
+                    .applyDefaults(theme.inputDecorationTheme)
+                    .copyWith(enabled: enabled),
                 child: Row(
                   children: [
                     Expanded(
                       child: DefaultTextStyle(
-                        style: widget.style ?? theme.textTheme.titleMedium!,
+                        style: (widget.style ?? theme.textTheme.titleMedium!)
+                            .copyWith(
+                          color: enabled
+                              ? selectedItem == null
+                                  ? theme.hintColor
+                                  : theme.colorScheme.onSurface
+                              : theme.disabledColor,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         child: fieldContents ?? const SizedBox.shrink(),
@@ -97,7 +108,9 @@ class _SlidingDropdownState<T> extends State<SlidingDropdown<T>> {
                       duration: const Duration(milliseconds: 180),
                       child: Icon(
                         Icons.keyboard_arrow_down_rounded,
-                        color: widget.iconColor ?? theme.colorScheme.primary,
+                        color: enabled
+                            ? widget.iconColor ?? theme.colorScheme.secondary
+                            : theme.disabledColor,
                       ),
                     ),
                   ],
@@ -118,11 +131,12 @@ class _SlidingDropdownState<T> extends State<SlidingDropdown<T>> {
                         maxHeight: widget.menuMaxHeight,
                       ),
                       child: Material(
-                        color: Colors.white,
+                        color: theme.colorScheme.surface,
                         elevation: 2,
                         clipBehavior: Clip.antiAlias,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(
+                              AppDimensions.controlRadius),
                         ),
                         child: ListView.builder(
                           shrinkWrap: true,
@@ -130,19 +144,43 @@ class _SlidingDropdownState<T> extends State<SlidingDropdown<T>> {
                           itemCount: widget.items.length,
                           itemBuilder: (context, index) {
                             final item = widget.items[index];
-                            return SizedBox(
-                              height: kMinInteractiveDimension,
-                              child: InkWell(
-                                onTap: item.enabled
-                                    ? () => _select(item.value)
-                                    : null,
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                  ),
-                                  child: Align(
-                                    alignment: item.alignment,
-                                    child: item.child,
+                            final selected = item.value == widget.value;
+                            return Semantics(
+                              selected: selected,
+                              enabled: item.enabled,
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  minHeight: kMinInteractiveDimension,
+                                ),
+                                child: Ink(
+                                  color: selected
+                                      ? theme.colorScheme.primaryContainer
+                                      : null,
+                                  child: InkWell(
+                                    highlightColor:
+                                        theme.colorScheme.primaryContainer,
+                                    onTap: item.enabled
+                                        ? () => _select(item.value)
+                                        : null,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                      ),
+                                      child: DefaultTextStyle(
+                                        style: theme.textTheme.titleMedium!
+                                            .copyWith(
+                                          color: !item.enabled
+                                              ? theme.disabledColor
+                                              : selected
+                                                  ? theme.colorScheme.secondary
+                                                  : theme.colorScheme.onSurface,
+                                        ),
+                                        child: Align(
+                                          alignment: item.alignment,
+                                          child: item.child,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),

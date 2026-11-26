@@ -59,7 +59,7 @@ class FilterWidget extends ConsumerWidget {
                                 fontWeight: filter.$2 == currentFilter
                                     ? FontWeight.bold
                                     : FontWeight.w600,
-                                color: const Color(0xFF001C3F), // Dark blue
+                                color: AppColors.secondryColor, // Dark blue
                               ),
                             ),
                           ),

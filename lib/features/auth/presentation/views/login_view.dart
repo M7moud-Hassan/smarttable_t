@@ -101,23 +101,27 @@ class LoginView extends HookConsumerWidget with ValidationMixin {
                 const SizedBox(height: 24),
                 AppTextField(
                   label: context.locale.username,
-                  hintText: "ادخل اسم المستخدم",
+                  hintText: "أدخل اسم المستخدم",
                   controller: usernameController,
                   validator: (v) => emptyValidation(v, context),
                 ),
                 const SizedBox(height: 16),
                 AppTextField(
                   label: context.locale.password,
-                  hintText: "ادخل كلمة المرور الخاصة بك",
+                  hintText: "أدخل كلمة المرور الخاصة بك",
                   controller: passwordController,
                   obscureText: true,
                   validator: (v) => passwordValidation(v, context),
                 ),
                 const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 4,
                   children: [
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Transform.scale(
                           scale: 0.9,

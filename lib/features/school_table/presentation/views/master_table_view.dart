@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -11,6 +13,8 @@ import 'package:smart_table_app/features/school_table/presentation/widgets/lesso
 import 'package:smart_table_app/features/school_table/presentation/widgets/secure_requests_button.dart';
 
 import '../../../../core/constants/constants.dart';
+import '../../../../core/providers/request_response_provider.dart';
+import '../../../../core/providers/teacher_review_provider.dart';
 import '../../../../core/widgets/custom_error_widget.dart';
 import '../../providers/days_provider.dart';
 import '../../providers/master_table_provider.dart';
@@ -40,6 +44,29 @@ class MasterTableView extends ConsumerWidget {
         data: (days) {
           final selectedDayId = ref.watch(selectedDayProvider);
           final masterTableASync = ref.watch(masterTableProvider);
+          ref.listen(masterTableProvider, (_, next) {
+            if (next.isLoading ||
+                next.asData?.value.masterTable.isNotEmpty != true) {
+              return;
+            }
+            final review = ref.read(teacherReviewProvider);
+            unawaited(() async {
+              await review.recordActiveDay();
+              await review.maybeRequestReview(canPresent: () {
+                if (!context.mounted ||
+                    ModalRoute.of(context)?.isCurrent != true ||
+                    ref.read(daysProvider) is! AsyncData) {
+                  return false;
+                }
+                final schedule = ref.read(masterTableProvider);
+                final request = ref.read(requestResponseProvider);
+                return schedule.asData != null &&
+                    !schedule.isLoading &&
+                    !request.isLoading &&
+                    request.state != RequestResponseState.error;
+              });
+            }());
+          });
           return masterTableASync.when(
             skipLoadingOnReload: true,
             data: (data) {
@@ -234,8 +261,8 @@ class MasterTableView extends ConsumerWidget {
       String teacherName,
       String? teacherImageUrl,
       DayModel? timetableDay) {
-    const assignedWaitingColor = Color(0xFFC44738);
-    const availableWaitingColor = Color(0xFFB7791F);
+    const assignedWaitingColor = AppColors.error;
+    const availableWaitingColor = AppColors.warning;
     final isAssignedWaiting = lesson.isWaiting;
     final isAvailableWaiting = lesson.isWaitingSlot && !lesson.isWaiting;
     final statusColor = isAssignedWaiting
@@ -248,6 +275,7 @@ class MasterTableView extends ConsumerWidget {
         : isAvailableWaiting
             ? const Color(0xFFFFF3D6)
             : Colors.white;
+    final time = lesson.displayTimeText;
 
     final card = Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -262,18 +290,32 @@ class MasterTableView extends ConsumerWidget {
         children: [
           Expanded(
             flex: 5,
-            child: AutoSizeText(
-              lesson.classNumberText,
-              maxLines: 2,
-              minFontSize: 12,
-              stepGranularity: 0.5,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: statusColor,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AutoSizeText(
+                  lesson.classNumberText,
+                  maxLines: 2,
+                  minFontSize: 12,
+                  stepGranularity: 0.5,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: statusColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                if (time.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    time,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: context.textTheme.bodySmall,
+                  ),
+                ],
+              ],
             ),
           ),
           const SizedBox(width: 6),

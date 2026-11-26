@@ -33,7 +33,8 @@ class WeeklyPlanView extends HookConsumerWidget {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -60,7 +61,7 @@ class WeeklyPlanView extends HookConsumerWidget {
                   Expanded(
                     child: TextField(
                       controller: searchController,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       onChanged: (value) {
                         ref.read(weeklyPlanSearchQueryProvider.notifier).state =
                             value;
@@ -70,8 +71,12 @@ class WeeklyPlanView extends HookConsumerWidget {
                       },
                       decoration: const InputDecoration(
                         hintText: 'بحث',
-                        border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(vertical: 14),
+                        filled: false,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
                       ),
                     ),
                   ),
@@ -82,15 +87,20 @@ class WeeklyPlanView extends HookConsumerWidget {
           Expanded(
             child: PaginationGridView(
               padding: const EdgeInsets.all(16.0),
-              controller: ref.watch(weeklyPlanNotififerProvider.notifier).pagingController,
+              controller: ref
+                  .watch(weeklyPlanNotififerProvider.notifier)
+                  .pagingController,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
                 childAspectRatio: 0.75, // Adjust based on card content
               ),
-              getList: (page) => ref.read(weeklyPlanNotififerProvider.notifier).getWeeklyPlanList(),
-              itemBuilder: (plans, index) => _buildPlanCard(context, ref, plans),
+              getList: (page) => ref
+                  .read(weeklyPlanNotififerProvider.notifier)
+                  .getWeeklyPlanList(),
+              itemBuilder: (plans, index) =>
+                  _buildPlanCard(context, ref, plans),
               noItemWidget: Center(child: Text(context.locale.noData)),
             ),
           ),
@@ -153,7 +163,7 @@ class WeeklyPlanView extends HookConsumerWidget {
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(11)),
-                  color: Color(0xFFF9F9F9),
+                  color: AppColors.surfaceMuted,
                 ),
                 child: Center(
                   child: Image.asset(
@@ -164,10 +174,11 @@ class WeeklyPlanView extends HookConsumerWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12.0),
               child: Column(
                 children: [
-                   Text(
+                  Text(
                     plans.fileName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -180,7 +191,10 @@ class WeeklyPlanView extends HookConsumerWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    plans.createdAt.toString().split(' ')[0].replaceAll('-', '/'),
+                    plans.createdAt
+                        .toString()
+                        .split(' ')[0]
+                        .replaceAll('-', '/'),
                     style: context.textTheme.titleSmall!.copyWith(
                       color: AppColors.primaryColor,
                       fontWeight: FontWeight.w600,

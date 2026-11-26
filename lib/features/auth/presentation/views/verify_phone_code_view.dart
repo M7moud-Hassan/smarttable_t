@@ -78,8 +78,7 @@ class PhoneOtpVerifyView extends HookConsumerWidget {
           maxLength: 1,
           style: context.textTheme.titleLarge,
           decoration: const InputDecoration(
-            counterText: '',
-          ),
+            counterText: '',),
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
           ],

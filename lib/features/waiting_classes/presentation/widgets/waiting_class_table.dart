@@ -95,14 +95,15 @@ class WaitingClassesTable extends ConsumerWidget {
         final waitingClass = cell.$2?.isWaiting ?? false;
         final acceptedWaiting = waitingClass && (cell.$2?.confirmed ?? false);
         final clickable = cell.$2?.canAcceptWaitingClass ?? false;
+        final waitingClassId = cell.$2?.confirmationId;
         return CustomPaint(
           painter: isHeader ? null : DashedBorderPainter(),
           child: GestureDetector(
-            onTap: clickable
+            onTap: clickable && waitingClassId != null
                 ? () {
                     ref
                         .read(waitingClassNotifierProvider.notifier)
-                        .acceptWaitingClass(cell.$2!.confirmLink);
+                        .acceptWaitingClass(waitingClassId);
                   }
                 : null,
             child: Container(

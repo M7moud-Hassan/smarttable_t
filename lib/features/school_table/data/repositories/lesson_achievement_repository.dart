@@ -34,14 +34,23 @@ class ApiLessonAchievementRepository implements LessonAchievementRepository {
   Future<List<LessonAchievement>> getLessonAchievementsByCell(
     int cellNumber,
   ) async {
-    final response = await _apiService.get(
-      Endpoints.lessonAchievements,
-      parameters: {'cell_number': cellNumber},
-    );
-    _ensureSuccess(response.success, response.message);
-    return _readList(response.data)
-        .map(LessonAchievement.fromJson)
-        .toList(growable: false);
+    final achievements = <LessonAchievement>[];
+    var page = 1;
+    while (true) {
+      final response = await _apiService.get(
+        Endpoints.lessonAchievements,
+        parameters: {
+          'cell_number': cellNumber,
+          'current_table': 1,
+          'page': page,
+        },
+      );
+      _ensureSuccess(response.success, response.message);
+      final data = response.data;
+      achievements.addAll(_readList(data).map(LessonAchievement.fromJson));
+      if (data is! Map || data['has_next'] != true) return achievements;
+      page++;
+    }
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
@@ -105,9 +106,7 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _picking = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(perseveranceErrorMessage(error))),
-      );
+      context.showSnackbarError(perseveranceErrorMessage(error));
     }
   }
 
@@ -160,22 +159,22 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     color: value > _students.length
-                                        ? const Color(0xFFF1F1F1)
+                                        ? AppColors.surfaceMuted
                                         : selected
                                             ? AppColors.primaryColor
-                                            : const Color(0xFFF5F5F5),
+                                            : AppColors.surfaceMuted,
                                     borderRadius: BorderRadius.circular(13),
                                     border: Border.all(
                                       color: selected
                                           ? AppColors.primaryColor
-                                          : const Color(0xFFE5E5E5),
+                                          : AppColors.border,
                                     ),
                                   ),
                                   child: Text(
                                     '$value',
                                     style: TextStyle(
                                       color: value > _students.length
-                                          ? const Color(0xFFBDBDBD)
+                                          ? AppColors.textDisabled
                                           : selected
                                               ? Colors.white
                                               : Colors.black87,
@@ -334,7 +333,7 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
                                     style: const TextStyle(fontSize: 12),
                                   ),
                                   side: BorderSide.none,
-                                  backgroundColor: const Color(0xFFF3F6F6),
+                                  backgroundColor: AppColors.surfaceMuted,
                                 ),
                               )
                               .toList(growable: false),
@@ -357,7 +356,7 @@ class _PickedStudentCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 9),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FCFC),
+        color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(17),
         border: Border.all(color: AppColors.primaryColor.withValues(alpha: .4)),
       ),
@@ -401,12 +400,12 @@ class _EmptyPreviousPicks extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F7),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(15),
       ),
       child: const Text(
         'لم يتم اختيار أي طالب بعد',
-        style: TextStyle(color: Color(0xFF777777)),
+        style: TextStyle(color: AppColors.textMuted),
       ),
     );
   }

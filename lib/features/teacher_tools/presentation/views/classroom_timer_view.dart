@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -114,14 +115,7 @@ class _ClassroomTimerViewState extends State<ClassroomTimerView>
       setState(() => _isRunning = false);
       SystemSound.play(SystemSoundType.alert);
       HapticFeedback.heavyImpact();
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(
-          const SnackBar(
-            behavior: SnackBarBehavior.floating,
-            content: Text('انتهى الوقت'),
-          ),
-        );
+      context.showSnackbarInfo('انتهى الوقت');
       return;
     }
     setState(() {});
@@ -158,7 +152,7 @@ class _ClassroomTimerViewState extends State<ClassroomTimerView>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0FCFC),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: const Row(
@@ -173,7 +167,7 @@ class _ClassroomTimerViewState extends State<ClassroomTimerView>
                       child: Text(
                         'يعمل المؤقت على هذا الجهاز فقط ولا يرسل أي بيانات',
                         style: TextStyle(
-                          color: Color(0xFF4F6969),
+                          color: AppColors.textSecondary,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),

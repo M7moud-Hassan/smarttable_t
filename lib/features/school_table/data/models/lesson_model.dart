@@ -7,8 +7,10 @@ class LessonModel {
   String timeText;
   bool isWaiting;
   String confirmLink;
+  final int? waitingClassId;
   String wcPriority;
   bool confirmed;
+  final DateTime? confirmedAt;
   CellText cellText;
   String? originalTeacherName;
   String? teacherImageUrl;
@@ -25,8 +27,10 @@ class LessonModel {
     this.timeText = "",
     required this.isWaiting,
     required this.confirmLink,
+    this.waitingClassId,
     required this.wcPriority,
     required this.confirmed,
+    this.confirmedAt,
     required this.cellText,
     this.originalTeacherName,
     this.teacherImageUrl,
@@ -46,9 +50,11 @@ class LessonModel {
       endTime: json["end_time"]?.toString() ?? "",
       timeText: json["time_text"]?.toString() ?? "",
       isWaiting: json["is_waiting"],
-      confirmLink: json["confirm_link"],
+      confirmLink: json["confirm_link"]?.toString() ?? "",
+      waitingClassId: _tryParseInt(json["waiting_class_id"]),
       wcPriority: json["wc_priority"],
       confirmed: json["confirmed"],
+      confirmedAt: DateTime.tryParse(json["confirmed_at"]?.toString() ?? ""),
       cellText: CellText.fromJson(cellTextJson),
       originalTeacherName: _firstNonEmptyString(
             json,
@@ -101,8 +107,10 @@ class LessonModel {
         "time_text": timeText,
         "is_waiting": isWaiting,
         "confirm_link": confirmLink,
+        if (waitingClassId != null) "waiting_class_id": waitingClassId,
         "wc_priority": wcPriority,
         "confirmed": confirmed,
+        if (confirmedAt != null) "confirmed_at": confirmedAt!.toIso8601String(),
         "cell_text": cellText.toJson(),
         if (originalTeacherName != null)
           "original_teacher_name": originalTeacherName,
@@ -136,8 +144,10 @@ class LessonModel {
     String? timeText,
     bool? isWaiting,
     String? confirmLink,
+    int? waitingClassId,
     String? wcPriority,
     bool? confirmed,
+    DateTime? confirmedAt,
     CellText? cellText,
     String? originalTeacherName,
     String? teacherImageUrl,
@@ -154,8 +164,10 @@ class LessonModel {
       timeText: timeText ?? this.timeText,
       isWaiting: isWaiting ?? this.isWaiting,
       confirmLink: confirmLink ?? this.confirmLink,
+      waitingClassId: waitingClassId ?? this.waitingClassId,
       wcPriority: wcPriority ?? this.wcPriority,
       confirmed: confirmed ?? this.confirmed,
+      confirmedAt: confirmedAt ?? this.confirmedAt,
       cellText: cellText ?? this.cellText,
       originalTeacherName: originalTeacherName ?? this.originalTeacherName,
       teacherImageUrl: teacherImageUrl ?? this.teacherImageUrl,
@@ -208,12 +220,33 @@ class LessonModel {
 
   /// A lesson achievement is attached to the timetable cell, including an
   /// assigned waiting lesson taught by the current teacher.
-  bool get canRecordAchievement => subjectName.isNotEmpty && cellNumber != null;
+  int? get achievementCellNumber =>
+      isWaitingSlot ? secureCellNumber : cellNumber;
+
+  bool get canRecordAchievement => isWaitingSlot
+      ? isWaiting && achievementCellNumber != null
+      : subjectName.isNotEmpty && achievementCellNumber != null;
 
   /// Waiting assignments use their original confirmation flow and must not
   /// open the secure-class substitute picker.
   bool get canAcceptWaitingClass =>
-      isWaiting && !confirmed && confirmLink.trim().isNotEmpty;
+      isWaiting && !confirmed && confirmationId != null;
+
+  int? get confirmationId {
+    final id = waitingClassId;
+    if (id != null && id > 0) return id;
+
+    final segments = Uri.tryParse(confirmLink.trim())?.pathSegments;
+    if (segments == null) return null;
+    final resourceIndex = segments.indexOf('waiting-classes');
+    if (resourceIndex == -1 ||
+        resourceIndex + 2 >= segments.length ||
+        segments[resourceIndex + 2] != 'confirm') {
+      return null;
+    }
+    final linkId = int.tryParse(segments[resourceIndex + 1]);
+    return linkId != null && linkId > 0 ? linkId : null;
+  }
 
   /// The waiting marker shown in timetable cells, including its slot number.
   /// Classroom details following a colon are displayed in the details sheet.

@@ -496,4 +496,73 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get unableToOpenStore =>
       'تعذر فتح متجر التطبيقات. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get absenceRequests => 'طلبات الغياب';
+
+  @override
+  String get absenceRequestDetails => 'تفاصيل طلب الغياب';
+
+  @override
+  String get newAbsenceRequest => 'طلب غياب جديد';
+
+  @override
+  String get editAbsenceRequest => 'تعديل الطلب';
+
+  @override
+  String get cancelAbsenceRequest => 'إلغاء الطلب';
+
+  @override
+  String get confirmCancelAbsenceRequest => 'هل تريد إلغاء طلب الغياب؟';
+
+  @override
+  String get absenceRequestSubmitted => 'تم إرسال طلب الغياب';
+
+  @override
+  String get absenceRequestUpdated => 'تم تعديل طلب الغياب';
+
+  @override
+  String get absenceRequestCancelled => 'تم إلغاء طلب الغياب';
+
+  @override
+  String get absenceRequestChanged => 'تغيّرت حالة الطلب. تم تحديث حالته.';
+
+  @override
+  String get absenceType => 'نوع الغياب';
+
+  @override
+  String get selectAbsenceType => 'اختر نوع الغياب';
+
+  @override
+  String get absenceReasonOptional => 'السبب (اختياري)';
+
+  @override
+  String get absenceReason => 'السبب';
+
+  @override
+  String get absenceManagerNote => 'ملاحظة المدير';
+
+  @override
+  String get submitAbsenceRequest => 'إرسال الطلب';
+
+  @override
+  String get saveAbsenceRequest => 'حفظ التعديلات';
+
+  @override
+  String get noAbsenceRequests => 'لا توجد طلبات غياب للعرض';
+
+  @override
+  String get allAbsenceStatuses => 'جميع الحالات';
+
+  @override
+  String get absenceStatusPending => 'قيد الانتظار';
+
+  @override
+  String get absenceStatusApproved => 'معتمد';
+
+  @override
+  String get absenceStatusRejected => 'مرفوض';
+
+  @override
+  String get absenceStatusCancelled => 'ملغى';
 }
