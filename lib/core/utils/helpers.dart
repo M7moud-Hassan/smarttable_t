@@ -27,17 +27,24 @@ List<String> getHeaderClassesList(List<LessonModel> lessons) {
 }
 
 Map<String, String> getHeaderClassTimes(List<LessonModel> lessons) {
-  final timesByTitle = <String, Set<String>>{};
+  final timesByTitle = <String, Map<String, int>>{};
   for (final lesson in lessons) {
     final title = lesson.classNumberText;
-    if (title.isEmpty) continue;
-    (timesByTitle[title] ??= {}).add(lesson.displayTimeText);
+    final time = lesson.displayTimeText;
+    if (title.trim().isEmpty || time.isEmpty) continue;
+    (timesByTitle[title] ??= {})
+        .update(time, (count) => count + 1, ifAbsent: () => 1);
   }
-  return {
-    for (final entry in timesByTitle.entries)
-      if (entry.value.length == 1 && entry.value.single.isNotEmpty)
-        entry.key: entry.value.single,
-  };
+
+  final headerTimes = <String, String>{};
+  for (final entry in timesByTitle.entries) {
+    final times = entry.value.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    if (times.length == 1 || times.first.value > times[1].value) {
+      headerTimes[entry.key] = times.first.key;
+    }
+  }
+  return headerTimes;
 }
 
 Future<void> shareText(String text) async {

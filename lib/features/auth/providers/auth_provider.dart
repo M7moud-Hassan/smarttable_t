@@ -22,7 +22,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
       final response = await _ref
           .read(authRepoProvider)
-          .teacherRegisterData(usercode, username, password, email);
+          .teacherRegisterDataByCode(usercode, username, password, email);
       await _ref.read(tokenStorageProvider).saveToken(response.token!);
 
       await _ref.read(authRepoProvider).updateFcm();
@@ -35,18 +35,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
               actionOnDone: ActionOnDone.registerSucess,
             ),
           );
-    } on Exception catch (e, s) {
-      // 🔥 log to Crashlytics
-      await FirebaseCrashlytics.instance.recordError(
-        e,
-        s,
-        reason: 'registerTeacher failed',
-        information: [
-          {'usercode': usercode, 'username': username, 'email': email},
-        ],
-      );
-
-      // ✅ keep your old logic
+    } on Exception catch (e) {
       _ref.read(requestResponseProvider.notifier).update(
             (state) => RequestResponseModel.error(exception: e),
           );
@@ -101,29 +90,22 @@ class AuthNotifier extends StateNotifier<AuthState> {
     }
   }
 
-  Future<void> idCodeRegisterTeacher(String usercode) async {
+  Future<void> checkRegistrationCode(String usercode) async {
     try {
       _ref.read(requestResponseProvider.notifier).update(
-            (state) => RequestResponseModel.loading(),
+            (state) =>
+                RequestResponseModel.loading(loadingType: LoadingTypes.inline),
           );
 
-      await _ref.read(authRepoProvider).teacherRegisterIdCode(usercode);
+      await _ref.read(authRepoProvider).checkRegistrationCode(usercode);
 
       _ref.read(requestResponseProvider.notifier).update(
             (state) => RequestResponseModel.success(
               actionOnDone: ActionOnDone.goRegisterData,
+              additionalData: usercode,
             ),
           );
-    } on Exception catch (e, s) {
-      await FirebaseCrashlytics.instance.recordError(
-        e,
-        s,
-        reason: 'idCodeRegisterTeacher failed',
-        information: [
-          {'usercode': usercode},
-        ],
-      );
-
+    } on Exception catch (e) {
       _ref.read(requestResponseProvider.notifier).update(
             (state) => RequestResponseModel.error(exception: e),
           );

@@ -10,6 +10,7 @@ import 'package:smart_table_app/features/school_table/data/models/lesson_model.d
 import 'package:smart_table_app/features/school_table/presentation/widgets/days_list_widget.dart';
 import 'package:smart_table_app/features/school_table/presentation/widgets/lesson_action_button.dart';
 import 'package:smart_table_app/features/school_table/presentation/widgets/lesson_actions_bottom_sheet.dart';
+import 'package:smart_table_app/features/school_table/presentation/widgets/lesson_time_text.dart';
 import 'package:smart_table_app/features/school_table/presentation/widgets/secure_requests_button.dart';
 
 import '../../../../core/constants/constants.dart';
@@ -308,12 +309,7 @@ class MasterTableView extends ConsumerWidget {
                 ),
                 if (time.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(
-                    time,
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.ltr,
-                    style: context.textTheme.bodySmall,
-                  ),
+                  LessonTimeText(time, style: context.textTheme.bodySmall),
                 ],
               ],
             ),

@@ -5,6 +5,8 @@ class Endpoints {
   static const String login = 'teacher-mobile/v2/auth/login/';
   static const String logout = 'teacher-mobile/v2/auth/logout/';
   static const String register = 'teacher-mobile/v2/auth/register/';
+  static const String checkCode = 'teacher-mobile/v2/auth/check-code/';
+  static const String registerByCode = 'teacher-mobile/v2/auth/register-by-code/';
   static const String registerByPhone = 'teacher-mobile/v2/register-by-phone/';
   static const String checkPhone = 'teacher-mobile/v2/check-phone/';
   static const String verifyPhone = 'teacher-mobile/v2/verify-phone-code/';

@@ -46,11 +46,27 @@ class AuthRepository {
     throw ServerException(response.message);
   }
 
-  Future<ResponseModel> teacherRegisterIdCode(String usercode) async {
-    final response = await _apiService.post(Endpoints.register,
-        {'user_code': usercode, "username": "", "password": "", "email": ""});
-    if (response.statusCode == 400 || response.success!) {
-      // special case for idcode register
+  Future<ResponseModel> checkRegistrationCode(String usercode) async {
+    final response = await _apiService.post(
+      Endpoints.checkCode,
+      {'user_code': usercode},
+    );
+    if (response.success == true) {
+      return response;
+    }
+    throw ServerException(response.message);
+  }
+
+  Future<ResponseModel> teacherRegisterDataByCode(
+      String usercode, String username, String password, String email) async {
+    final response = await _apiService.post(Endpoints.registerByCode, {
+      'user_code': usercode,
+      'username': username,
+      'password': password,
+      'email': email,
+    });
+    if (response.success == true &&
+        (response.token?.trim().isNotEmpty ?? false)) {
       return response;
     }
     throw ServerException(response.message);

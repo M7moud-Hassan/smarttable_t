@@ -7,26 +7,29 @@ import 'package:smart_table_app/features/auth/providers/auth_provider.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/providers/providers.dart';
+import '../../../../core/utils/validation_mixin.dart';
 import '../../../../core/widgets/app_text_field.dart';
 
-class IdCodeRegisterView extends HookConsumerWidget {
+class IdCodeRegisterView extends HookConsumerWidget with ValidationMixin {
   const IdCodeRegisterView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final idCodeController = useTextEditingController();
     final formKey = useMemoized(GlobalKey<FormState>.new, const []);
+    final isChecking = ref.watch(
+      requestResponseProvider.select((state) => state.isLoading),
+    );
     ref.listen(
       requestResponseProvider,
       (_, state) {
-        if (state.state == RequestResponseState.success) {
-          if (state.actionOnDone == ActionOnDone.goRegisterData) {
-            context.showSnackbarSuccess(context.locale.sucessMessage);
-            context.push(SignupView(
-              usercode: idCodeController.text,
-              phone: null,
-            ));
-          }
+        final checkedCode = state.additionalData;
+        if (state.state == RequestResponseState.success &&
+            state.actionOnDone == ActionOnDone.goRegisterData &&
+            checkedCode is String &&
+            ModalRoute.of(context)?.isCurrent == true) {
+          context.showSnackbarSuccess(context.locale.sucessMessage);
+          context.push(SignupView(usercode: checkedCode, phone: null));
         }
       },
     );
@@ -61,21 +64,32 @@ class IdCodeRegisterView extends HookConsumerWidget {
                         controller: idCodeController,
                         hintText: context.locale.idCode,
                         icon: SvgAssets.key02,
+                        validator: (code) =>
+                            emptyValidation(code?.trim(), context),
                       ),
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         child: ElevatedButton(
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              ref
-                                  .read(authProvider.notifier)
-                                  .idCodeRegisterTeacher(idCodeController.text);
-                            }
-                          },
-                          child: Text(
-                            context.locale.send,
-                          ),
+                          onPressed: isChecking
+                              ? null
+                              : () {
+                                  if (formKey.currentState!.validate()) {
+                                    ref
+                                        .read(authProvider.notifier)
+                                        .checkRegistrationCode(
+                                          idCodeController.text.trim(),
+                                        );
+                                  }
+                                },
+                          child: isChecking
+                              ? const SizedBox.square(
+                                  dimension: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Text(context.locale.send),
                         ),
                       )
                     ],

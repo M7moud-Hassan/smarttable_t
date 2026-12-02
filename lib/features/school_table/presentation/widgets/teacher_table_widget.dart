@@ -6,11 +6,19 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/features/school_table/data/models/lesson_model.dart';
 import 'package:smart_table_app/features/school_table/presentation/widgets/lesson_actions_bottom_sheet.dart';
+import 'package:smart_table_app/features/school_table/presentation/widgets/lesson_time_text.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../data/models/day_model.dart';
 
 class DashedBorderTable extends ConsumerWidget {
+  static const _lessonTimeStyle = TextStyle(
+    fontSize: 11,
+    height: 1.1,
+    fontWeight: FontWeight.w600,
+    color: Color(0xFF08777C),
+  );
+
   const DashedBorderTable({
     super.key,
     required this.headerClasess,
@@ -53,6 +61,7 @@ class DashedBorderTable extends ConsumerWidget {
               children: [
                 for (final title in headerClasess)
                   _buildPeriodHeader(
+                    context,
                     title,
                     headerClassTimes[title] ?? '',
                     rowHeight,
@@ -127,15 +136,22 @@ class DashedBorderTable extends ConsumerWidget {
     );
   }
 
-  Widget _buildPeriodHeader(String title, String time, double height) {
+  Widget _buildPeriodHeader(
+    BuildContext context,
+    String title,
+    String time,
+    double height,
+  ) {
+    final showTime = title.trim().isNotEmpty && time.isNotEmpty;
     return Container(
       height: height,
+      alignment: Alignment.center,
       padding: EdgeInsets.symmetric(
         horizontal: 4,
         vertical: height < 56 ? 2 : 6,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surfaceMuted,
         border: Border.all(
           color: AppColors.primaryColor.withValues(alpha: 0.3),
         ),
@@ -143,34 +159,25 @@ class DashedBorderTable extends ConsumerWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            flex: 3,
+          Flexible(
             child: AutoSizeText(
               title,
               maxLines: 2,
               minFontSize: 10,
               textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 fontSize: 14,
-                color: Colors.black,
+                height: 1.1,
+                color: AppColors.textPrimary,
               ),
             ),
           ),
-          Expanded(
-            flex: 2,
-            child: AutoSizeText(
-              time,
-              maxLines: 1,
-              minFontSize: 9,
-              textAlign: TextAlign.center,
-              textDirection: TextDirection.ltr,
-              style: const TextStyle(
-                fontSize: 10,
-                color: AppColors.primaryColor,
-              ),
-            ),
-          ),
+          if (showTime) ...[
+            SizedBox(height: height < 56 ? 2 : 4),
+            Flexible(child: LessonTimeText(time, style: _lessonTimeStyle)),
+          ],
         ],
       ),
     );
@@ -272,7 +279,7 @@ class DashedBorderTable extends ConsumerWidget {
         ? assignedWaitingColor
         : isAvailableWaiting
             ? availableWaitingColor
-            : Colors.black;
+            : AppColors.textPrimary;
     final backgroundColor = isAssignedWaiting
         ? const Color(0xFFFFECE8)
         : isAvailableWaiting
@@ -280,34 +287,23 @@ class DashedBorderTable extends ConsumerWidget {
             : isHighlighted
                 ? AppColors.primaryColor.withValues(alpha: 0.1)
                 : Colors.white;
-    final classroom = lesson.classroomName;
-    final displayText = lesson.isWaitingSlot
-        ? [lesson.compactTitle, if (isAssignedWaiting) 'اضغط للتفاصيل']
-            .join('\n')
-        : [if (classroom.isNotEmpty) classroom, lesson.compactTitle].join('\n');
+    final lessonTitle =
+        lesson.isWaitingSlot ? lesson.waitingTitle : lesson.subjectName;
+    final subtitle = lesson.isWaitingSlot
+        ? (isAssignedWaiting ? 'اضغط للتفاصيل' : '')
+        : lesson.classroomName;
     final time = lesson.displayTimeText;
-    final showTime = time.isNotEmpty &&
-        !headerClassTimes.containsKey(
-          lesson.classNumberText,
-        );
-    final title = AutoSizeText(
-      displayText,
-      maxLines: 2,
-      minFontSize: 10,
-      overflow: TextOverflow.ellipsis,
-      textAlign: TextAlign.center,
-      style: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 14,
-        color: foregroundColor,
-      ),
-    );
+    final showTime = lessonTitle.isNotEmpty &&
+        time.isNotEmpty &&
+        time != headerClassTimes[lesson.classNumberText];
+    final compact = height < 56;
+    final lineSpacing = compact ? 1.0 : 3.0;
 
     final cell = Container(
       height: height,
       padding: EdgeInsets.symmetric(
-        horizontal: showTime ? 3 : 8,
-        vertical: showTime && height < 56 ? 2 : 8,
+        horizontal: compact ? 3 : 6,
+        vertical: compact ? 2 : 6,
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
@@ -316,25 +312,53 @@ class DashedBorderTable extends ConsumerWidget {
         ),
       ),
       alignment: Alignment.center,
-      child: showTime
+      child: lessonTitle.isNotEmpty
           ? Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Flexible(child: title),
                 Flexible(
+                  flex: compact ? 1 : 2,
                   child: AutoSizeText(
-                    time,
-                    maxLines: 2,
-                    minFontSize: 8,
+                    lessonTitle,
+                    maxLines: compact ? 1 : 2,
+                    minFontSize: 9,
                     textAlign: TextAlign.center,
-                    textDirection: TextDirection.ltr,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 10, color: foregroundColor),
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.1,
+                      fontWeight: FontWeight.w700,
+                      color: foregroundColor,
+                    ),
                   ),
                 ),
+                if (subtitle.isNotEmpty) ...[
+                  SizedBox(height: lineSpacing),
+                  Flexible(
+                    child: AutoSizeText(
+                      subtitle,
+                      maxLines: 1,
+                      minFontSize: 8,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        height: 1.1,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+                if (showTime) ...[
+                  SizedBox(height: lineSpacing),
+                  Flexible(
+                    child: LessonTimeText(time, style: _lessonTimeStyle),
+                  ),
+                ],
               ],
             )
-          : title,
+          : null,
     );
 
     if (lesson.contentLines.isEmpty) return cell;
