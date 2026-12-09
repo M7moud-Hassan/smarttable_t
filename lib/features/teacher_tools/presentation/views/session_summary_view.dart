@@ -1,3 +1,4 @@
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -28,7 +29,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
   int? _categoryId;
   bool _loading = true;
   bool _saving = false;
-  String? _errorMessage;
+  Object? _loadError;
 
   @override
   void initState() {
@@ -41,13 +42,13 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
     if (classId == null) {
       setState(() {
         _loading = false;
-        _errorMessage = 'تعذر تحديد الفصل لهذه الحصة';
+        _loadError = 'تعذر تحديد الفصل لهذه الحصة';
       });
       return;
     }
     setState(() {
       _loading = true;
-      _errorMessage = null;
+      _loadError = null;
     });
     try {
       final repository = ref.read(teacherToolsRepositoryProvider);
@@ -83,7 +84,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _errorMessage = perseveranceErrorMessage(error);
+        _loadError = error;
       });
     }
   }
@@ -133,10 +134,11 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
         appBar: const TeacherToolsAppBar(title: 'ملخص الحصة'),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
-            : _errorMessage != null || summary == null
-                ? TeacherToolsLoadError(
-                    message: _errorMessage ?? 'تعذر تحميل ملخص الحصة',
-                    onRetry: _load,
+            : _loadError != null || summary == null
+                ? CustomErrorWidget(
+                    error: _loadError,
+                    fallbackMessage: 'تعذر تحميل ملخص الحصة',
+                    onTap: _load,
                   )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
@@ -476,7 +478,7 @@ class _SessionSummaryViewState extends ConsumerState<SessionSummaryView> {
             label: 'حفظ في شواهد الأداء',
             icon: Icons.cloud_upload_outlined,
             onPressed: _loading ||
-                    _errorMessage != null ||
+                    _loadError != null ||
                     _saving ||
                     _categoryId == null
                 ? null

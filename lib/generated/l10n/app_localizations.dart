@@ -248,6 +248,24 @@ abstract class AppLocalizations {
   /// **'Invalid email, please enter a valid email address'**
   String get emailValidation;
 
+  /// No description provided for @serviceUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to reach Smart Table.'**
+  String get serviceUnreachable;
+
+  /// No description provided for @serviceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is temporarily unavailable. Please try again.'**
+  String get serviceUnavailable;
+
+  /// No description provided for @requestTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The request took longer than expected.'**
+  String get requestTimedOut;
+
   /// No description provided for @noInternet.
   ///
   /// In en, this message translates to:

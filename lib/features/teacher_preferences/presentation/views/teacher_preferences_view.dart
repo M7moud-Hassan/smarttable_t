@@ -134,7 +134,7 @@ class _TeacherPreferencesViewState
                                 ),
                                 error: (error, _) => CustomErrorWidget(
                                   key: const ValueKey('preferences-error'),
-                                  error: _errorMessage(error),
+                                  error: error,
                                   onTap: () => ref
                                       .invalidate(teacherPreferencesProvider),
                                 ),
@@ -152,7 +152,7 @@ class _TeacherPreferencesViewState
                                 ),
                                 error: (error, _) => CustomErrorWidget(
                                   key: const ValueKey('classrooms-error'),
-                                  error: _errorMessage(error),
+                                  error: error,
                                   onTap: () => ref
                                       .invalidate(teacherClassOptionsProvider),
                                 ),

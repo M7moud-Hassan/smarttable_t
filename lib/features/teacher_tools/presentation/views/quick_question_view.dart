@@ -1,10 +1,10 @@
 import 'package:smart_table_app/core/extensions/context_extensions.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:smart_table_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/utils/student_name_formatter.dart';
-import 'package:smart_table_app/features/attendance_behavior/providers/attendance_behavior_provider.dart';
 import 'package:smart_table_app/features/teacher_tools/data/models/teacher_tools_api_models.dart';
 import 'package:smart_table_app/features/teacher_tools/data/models/teacher_tools_ui_models.dart';
 import 'package:smart_table_app/features/teacher_tools/data/repositories/teacher_tools_repository.dart';
@@ -22,7 +22,8 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
   final Set<int> _selected = {};
   QuickQuestionGame? _game;
   bool _busy = true;
-  String? _error;
+  Object? _error;
+  bool _needsGameRefresh = false;
   int _randomCount = 4;
   TeacherToolsContext get _slot => widget.lessonContext;
   TeacherToolsRepository get _repository =>
@@ -39,10 +40,14 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
     setState(() {
       _busy = true;
       _error = null;
+      _needsGameRefresh = false;
     });
     try {
       final classId = _slot.classId;
-      if (classId == null) throw StateError('تعذر تحديد الفصل لهذه الحصة');
+      if (classId == null) {
+        setState(() => _error = 'تعذر تحديد الفصل لهذه الحصة');
+        return;
+      }
       final results = await Future.wait<Object>([
         _repository.getPresentStudents(
             classId: classId, session: _slot.session, date: _slot.apiDate),
@@ -57,7 +62,7 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
             .removeWhere((id) => !_students.any((student) => student.id == id));
       });
     } catch (error) {
-      if (mounted) setState(() => _error = perseveranceErrorMessage(error));
+      if (mounted) setState(() => _error = error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -93,8 +98,10 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
     } catch (error) {
       // The write may have succeeded. Require a state refresh before another action.
       if (mounted) {
-        setState(() => _error =
-            'تعذر تأكيد حالة المسابقة. أعد التحميل قبل المتابعة.\n${perseveranceErrorMessage(error)}');
+        setState(() {
+          _error = error;
+          _needsGameRefresh = true;
+        });
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -127,7 +134,13 @@ class _QuickQuestionViewState extends ConsumerState<QuickQuestionView> {
         backgroundColor: AppColors.surfaceMuted,
         appBar: const TeacherToolsAppBar(title: 'السؤال السريع'),
         body: _error != null
-            ? TeacherToolsLoadError(message: _error!, onRetry: _load)
+            ? CustomErrorWidget(
+                error: _error,
+                guidance: _needsGameRefresh
+                    ? 'تعذر تأكيد حالة المسابقة. أعد التحميل قبل المتابعة.'
+                    : null,
+                onTap: _load,
+              )
             : _busy && _game == null
                 ? const Center(child: CircularProgressIndicator())
                 : CustomScrollView(slivers: [

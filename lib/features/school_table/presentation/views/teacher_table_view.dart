@@ -115,6 +115,7 @@ class TeacherTableView extends ConsumerWidget {
         },
         loading: () => const LoadingWidget(),
         error: (error, stackTrace) => CustomErrorWidget(
+          error: error,
           onTap: () => ref.invalidate(teacherTableProvider),
         ),
       ),

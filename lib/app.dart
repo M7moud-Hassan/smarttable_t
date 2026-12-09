@@ -78,17 +78,18 @@ class App extends ConsumerWidget {
             storage.deleteToken();
             cuurentContext?.pushAndRemoveOthers(const LoginView());
           }
-          cuurentContext?.showSnackbarError(isUnAuth
-              ? cuurentContext.locale.sessionExpired
-              : state.message ??
-                  exceptionHandler(
-                      context: cuurentContext, exception: state.exception) ??
-                  cuurentContext.locale.errorMessage);
-          if (state.actionOnDone == ActionOnDone.unAuth) {
-            const storage = FlutterSecureStorage();
-            storage.deleteAll();
-            cuurentContext?.pushAndRemoveOthers(const LoginView());
-          }
+          final kind = isUnAuth
+              ? RequestErrorKind.sessionExpired
+              : requestErrorKind(state.exception);
+          cuurentContext?.showSnackbarError(
+            isUnAuth
+                ? cuurentContext.locale.sessionExpired
+                : state.message ??
+                    exceptionHandler(
+                        context: cuurentContext, exception: state.exception) ??
+                    cuurentContext.locale.errorMessage,
+            illustration: kind.asset,
+          );
 
           // sucess
         } else if (state.state == RequestResponseState.success &&

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -79,7 +80,7 @@ class _AddPerformanceEvidenceViewState
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
@@ -87,7 +88,11 @@ class _AddPerformanceEvidenceViewState
             categoriesAsync.when(
               data: _buildCategoryDropdowns,
               loading: () => const CircularProgressIndicator(),
-              error: (err, stack) => Text('Error: $err'),
+              error: (error, _) => CustomErrorWidget(
+                error: error,
+                compact: true,
+                onTap: () => ref.invalidate(evidenceCategoriesProvider),
+              ),
             ),
             const SizedBox(height: 25),
             _buildUploadArea(),
@@ -115,7 +120,6 @@ class _AddPerformanceEvidenceViewState
                 ],
               ),
             ],
-            const Spacer(),
           ],
         ),
       ),

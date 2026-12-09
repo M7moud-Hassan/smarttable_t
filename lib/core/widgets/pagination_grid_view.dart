@@ -1,9 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widgets/custom_error_widget.dart';
 import '../../../../core/widgets/loading_widget.dart';
 import '../models/pagination_model.dart';
@@ -60,32 +58,26 @@ class _PaginationGridViewState<T> extends ConsumerState<PaginationGridView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.locale;
     return RefreshIndicator(
       onRefresh: () async => controller.refresh(),
       child: PagedGridView<int, T>(
         pagingController: controller,
         padding: widget.padding,
         gridDelegate: widget.gridDelegate,
+        showNewPageErrorIndicatorAsGridChild: false,
         builderDelegate: PagedChildBuilderDelegate<T>(
           itemBuilder: (_, T t, int i) => widget.itemBuilder(t, i),
           noItemsFoundIndicatorBuilder: (_) =>
               Center(child: widget.noItemWidget),
           firstPageErrorIndicatorBuilder: (_) => CustomErrorWidget(
-            error: kDebugMode
-                ? controller.error.toString()
-                : context.locale.errorMessage,
+            error: controller.error,
             onTap: controller.refresh,
           ),
           firstPageProgressIndicatorBuilder: (_) => const LoadingWidget(),
-          newPageErrorIndicatorBuilder: (_) => Center(
-            child: GestureDetector(
-              onTap: controller.retryLastFailedRequest,
-              child: Text(
-                locale.tryAgain,
-                textAlign: TextAlign.center,
-              ),
-            ),
+          newPageErrorIndicatorBuilder: (_) => CustomErrorWidget(
+            error: controller.error,
+            compact: true,
+            onTap: controller.retryLastFailedRequest,
           ),
           newPageProgressIndicatorBuilder: (_) => const UnconstrainedBox(
             child: SizedBox(

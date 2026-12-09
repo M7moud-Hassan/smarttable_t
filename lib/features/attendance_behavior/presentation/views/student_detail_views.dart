@@ -2,6 +2,7 @@ import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/repositories/perseverance_repository.dart';
@@ -35,9 +36,9 @@ class _StudentAttendanceHistoryViewState
         appBar: const FeatureTitleAppBar(title: 'سجل حضور الطالب'),
         body: history.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => _AsyncErrorView(
-            message: perseveranceErrorMessage(error),
-            onRetry: () => ref.invalidate(
+          error: (error, _) => CustomErrorWidget(
+            error: error,
+            onTap: () => ref.invalidate(
               studentAttendanceHistoryProvider(
                 StudentPeriodQuery(widget.student.id, _period),
               ),
@@ -309,9 +310,9 @@ class _StudentBehaviorHistoryViewState
         appBar: const FeatureTitleAppBar(title: 'سجل سلوك الطالب'),
         body: history.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => _AsyncErrorView(
-            message: perseveranceErrorMessage(error),
-            onRetry: () => ref.invalidate(
+          error: (error, _) => CustomErrorWidget(
+            error: error,
+            onTap: () => ref.invalidate(
               studentBehaviorHistoryProvider(
                 StudentPeriodQuery(widget.student.id, _period),
               ),
@@ -450,9 +451,9 @@ class _StudentActionsViewState extends ConsumerState<StudentActionsView> {
         appBar: const FeatureTitleAppBar(title: 'الإجراءات المتخذة'),
         body: actions.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => _AsyncErrorView(
-            message: perseveranceErrorMessage(error),
-            onRetry: () => ref.invalidate(studentProceduresProvider(query)),
+          error: (error, _) => CustomErrorWidget(
+            error: error,
+            onTap: () => ref.invalidate(studentProceduresProvider(query)),
           ),
           data: (items) => ListView(
             padding: const EdgeInsets.fromLTRB(18, 10, 18, 28),
@@ -568,9 +569,9 @@ class _TakeStudentActionViewState extends ConsumerState<TakeStudentActionView> {
         appBar: const FeatureTitleAppBar(title: 'اتخاذ إجراء'),
         body: types.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => _AsyncErrorView(
-            message: perseveranceErrorMessage(error),
-            onRetry: () => ref.invalidate(procedureTypesProvider),
+          error: (error, _) => CustomErrorWidget(
+            error: error,
+            onTap: () => ref.invalidate(procedureTypesProvider),
           ),
           data: (options) {
             final selected = options.any((item) => item.value == _selected)
@@ -734,37 +735,6 @@ class _PeriodSelector extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _AsyncErrorView extends StatelessWidget {
-  const _AsyncErrorView({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.cloud_off_outlined,
-              size: 52,
-              color: AppColors.primaryColor,
-            ),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            OutlinedButton(
-                onPressed: onRetry, child: const Text('إعادة المحاولة')),
-          ],
-        ),
-      ),
     );
   }
 }

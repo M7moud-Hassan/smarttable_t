@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/core/providers/request_response_provider.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:smart_table_app/features/weekly_plan/providers/weekly_plan_notififer.dart';
 
@@ -100,9 +101,11 @@ class UploadWeekPlanSheet extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  error: (err, stack) => Text('حدث خطأ أثناء تحميل الأسابيع',
-                      style: context.textTheme.titleMedium!
-                          .copyWith(color: Colors.red)),
+                  error: (error, _) => CustomErrorWidget(
+                    error: error,
+                    compact: true,
+                    onTap: () => ref.invalidate(weekInfoProvider(1)),
+                  ),
                 ),
             const SizedBox(height: 24),
             GestureDetector(

@@ -154,12 +154,14 @@ class MasterTableView extends ConsumerWidget {
               );
             },
             error: (error, stackTrace) => CustomErrorWidget(
+              error: error,
               onTap: () => ref.invalidate(masterTableProvider),
             ),
             loading: () => const Center(child: LoadingWidget()),
           );
         },
         error: (error, stackTrace) => CustomErrorWidget(
+          error: error,
           onTap: () => ref.invalidate(daysProvider),
         ),
         loading: () => const Center(child: LoadingWidget()),

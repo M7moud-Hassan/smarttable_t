@@ -127,7 +127,7 @@ class _RequestsTabState extends ConsumerState<_RequestsTab> {
             ),
             loading: () => const Center(child: LoadingWidget()),
             error: (error, stackTrace) => CustomErrorWidget(
-              error: error.toString(),
+              error: error,
               onTap: () => ref.invalidate(
                 secureClassRequestsProvider(_query),
               ),

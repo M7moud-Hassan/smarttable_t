@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/utils/student_name_formatter.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/features/attendance_behavior/providers/attendance_behavior_provider.dart';
 import 'package:smart_table_app/features/teacher_tools/data/models/teacher_tools_api_models.dart';
 import 'package:smart_table_app/features/teacher_tools/data/models/teacher_tools_ui_models.dart';
@@ -29,7 +30,7 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
   List<TeacherToolStudent> _students = const [];
   bool _loading = true;
   bool _picking = false;
-  String? _errorMessage;
+  Object? _loadError;
 
   @override
   void initState() {
@@ -43,13 +44,13 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
     if (classId == null) {
       setState(() {
         _loading = false;
-        _errorMessage = 'تعذر تحديد الفصل لهذه الحصة';
+        _loadError = 'تعذر تحديد الفصل لهذه الحصة';
       });
       return;
     }
     setState(() {
       _loading = true;
-      _errorMessage = null;
+      _loadError = null;
     });
     try {
       final repository = ref.read(teacherToolsRepositoryProvider);
@@ -79,7 +80,7 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _errorMessage = perseveranceErrorMessage(error);
+        _loadError = error;
       });
     }
   }
@@ -119,10 +120,10 @@ class _RandomPickViewState extends ConsumerState<RandomPickView> {
         appBar: const TeacherToolsAppBar(title: 'الاختيار العشوائي'),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
-            : _errorMessage != null
-                ? TeacherToolsLoadError(
-                    message: _errorMessage!,
-                    onRetry: _load,
+            : _loadError != null
+                ? CustomErrorWidget(
+                    error: _loadError,
+                    onTap: _load,
                   )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),

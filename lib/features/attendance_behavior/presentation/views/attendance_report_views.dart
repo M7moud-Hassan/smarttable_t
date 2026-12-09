@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
 import 'package:smart_table_app/features/attendance_behavior/presentation/widgets/attendance_behavior_report_widgets.dart';
 import 'package:smart_table_app/features/attendance_behavior/presentation/widgets/attendance_behavior_widgets.dart';
@@ -21,9 +22,9 @@ class AttendanceReportContent extends ConsumerWidget {
     final report = ref.watch(attendanceReportProvider);
     return report.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => ReportError(
-        message: perseveranceErrorMessage(error),
-        onRetry: () => ref.invalidate(attendanceReportProvider),
+      error: (error, _) => CustomErrorWidget(
+        error: error,
+        onTap: () => ref.invalidate(attendanceReportProvider),
       ),
       data: (data) => ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
@@ -102,9 +103,9 @@ class _StudentAttendanceReportContent extends ConsumerWidget {
     final report = ref.watch(studentAttendanceHistoryProvider(query));
     return report.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => ReportError(
-        message: perseveranceErrorMessage(error),
-        onRetry: () => ref.invalidate(studentAttendanceHistoryProvider(query)),
+      error: (error, _) => CustomErrorWidget(
+        error: error,
+        onTap: () => ref.invalidate(studentAttendanceHistoryProvider(query)),
       ),
       data: (data) => ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),

@@ -472,9 +472,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
           );
         },
         error: (error, stackTrace) => Scaffold(
-              body: CustomErrorWidget(onTap: () {
-                ref.invalidate(homeMenuProvider);
-              }),
+              body: CustomErrorWidget(
+                error: error,
+                onTap: () => ref.invalidate(homeMenuProvider),
+              ),
             ),
         loading: () => const Scaffold(body: LoadingWidget()));
   }

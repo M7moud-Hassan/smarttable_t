@@ -28,7 +28,7 @@ class AttendanceBehaviorState {
     this.selectedDate,
     this.loading = true,
     this.saving = false,
-    this.errorMessage,
+    this.error,
   });
 
   final PerseveranceFilters? filters;
@@ -47,7 +47,7 @@ class AttendanceBehaviorState {
   final String? selectedDate;
   final bool loading;
   final bool saving;
-  final String? errorMessage;
+  final Object? error;
 
   AttendanceBehaviorState copyWith({
     PerseveranceFilters? filters,
@@ -66,7 +66,7 @@ class AttendanceBehaviorState {
     Object? selectedDate = _unchanged,
     bool? loading,
     bool? saving,
-    Object? errorMessage = _unchanged,
+    Object? error = _unchanged,
   }) {
     return AttendanceBehaviorState(
       filters: filters ?? this.filters,
@@ -92,9 +92,7 @@ class AttendanceBehaviorState {
           : selectedDate as String?,
       loading: loading ?? this.loading,
       saving: saving ?? this.saving,
-      errorMessage: identical(errorMessage, _unchanged)
-          ? this.errorMessage
-          : errorMessage as String?,
+      error: identical(error, _unchanged) ? this.error : error,
     );
   }
 }
@@ -137,7 +135,7 @@ class AttendanceBehaviorNotifier
     _requestedSession = initialSession ?? _requestedSession;
     _requestedSessionLabel = initialSessionLabel ?? _requestedSessionLabel;
     final contextRevision = ++_contextRevision;
-    state = state.copyWith(loading: true, saving: false, errorMessage: null);
+    state = state.copyWith(loading: true, saving: false, error: null);
     try {
       final filters = await _repository.getFilters();
       if (contextRevision != _contextRevision) return;
@@ -183,7 +181,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) return;
       state = state.copyWith(
         loading: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
     }
   }
@@ -247,7 +245,7 @@ class AttendanceBehaviorNotifier
       attendanceNoteDrafts: const {},
       loading: true,
       saving: false,
-      errorMessage: null,
+      error: null,
     );
     try {
       await _loadData(
@@ -261,7 +259,7 @@ class AttendanceBehaviorNotifier
       state = previousState.copyWith(
         loading: false,
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }
@@ -326,7 +324,7 @@ class AttendanceBehaviorNotifier
               : notes.first.id,
       loading: false,
       saving: false,
-      errorMessage: null,
+      error: null,
     );
   }
 
@@ -459,7 +457,7 @@ class AttendanceBehaviorNotifier
         studentIds.isEmpty) {
       return;
     }
-    state = state.copyWith(saving: true, errorMessage: null);
+    state = state.copyWith(saving: true, error: null);
     try {
       await _repository.saveAttendance(
         classId: classId,
@@ -491,7 +489,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) rethrow;
       state = state.copyWith(
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }
@@ -513,7 +511,7 @@ class AttendanceBehaviorNotifier
         !_isAttendanceStatusAllowed(status)) {
       return;
     }
-    state = state.copyWith(saving: true, errorMessage: null);
+    state = state.copyWith(saving: true, error: null);
     try {
       await _repository.saveAttendance(
         classId: classId,
@@ -534,7 +532,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) rethrow;
       state = state.copyWith(
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }
@@ -586,7 +584,7 @@ class AttendanceBehaviorNotifier
       assignments[student.id] = {...student.behaviorNoteIds, noteId}.toList();
     }
     if (assignments.isEmpty) return;
-    state = state.copyWith(saving: true, errorMessage: null);
+    state = state.copyWith(saving: true, error: null);
     try {
       await _repository.saveBehavior(
         classId: classId,
@@ -606,7 +604,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) rethrow;
       state = state.copyWith(
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }
@@ -636,7 +634,7 @@ class AttendanceBehaviorNotifier
       throw ServerException('لا يوجد طلاب محددون لإضافة الملاحظة');
     }
 
-    state = state.copyWith(saving: true, errorMessage: null);
+    state = state.copyWith(saving: true, error: null);
     try {
       await _repository.saveBehavior(
         classId: classId,
@@ -655,7 +653,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) rethrow;
       state = state.copyWith(
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }
@@ -694,7 +692,7 @@ class AttendanceBehaviorNotifier
         session == null) {
       throw ServerException('لا يمكنك حذف هذه الملاحظة');
     }
-    state = state.copyWith(saving: true, errorMessage: null);
+    state = state.copyWith(saving: true, error: null);
     try {
       await _repository.deleteBehaviorRecord(recordId);
       if (contextRevision != _contextRevision) return;
@@ -708,7 +706,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) rethrow;
       state = state.copyWith(
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }
@@ -749,7 +747,7 @@ class AttendanceBehaviorNotifier
     if (classId == null || session == null) return;
     final date = state.selectedDate;
     final contextRevision = _contextRevision;
-    state = state.copyWith(saving: true, errorMessage: null);
+    state = state.copyWith(saving: true, error: null);
     try {
       await _repository.saveBehavior(
         classId: classId,
@@ -768,7 +766,7 @@ class AttendanceBehaviorNotifier
       if (contextRevision != _contextRevision) rethrow;
       state = state.copyWith(
         saving: false,
-        errorMessage: perseveranceErrorMessage(error),
+        error: error,
       );
       rethrow;
     }

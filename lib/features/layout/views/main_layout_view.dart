@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
@@ -9,6 +11,7 @@ import '../../../core/service/firebase_messaging_service.dart';
 import '../../auth/data/repositories/auth_repo.dart';
 import '../../notifications/presentation/views/notifications_view.dart';
 import '../../profile/presentation/views/profile_view.dart';
+import '../../profile/providers/profile_provider.dart';
 import '../data/models/layout_model.dart';
 import '../widgets/main_bottom_navigation_bar.dart';
 
@@ -28,33 +31,32 @@ class _MainLayoutViewState extends ConsumerState<MainLayoutView> {
   @override
   void initState() {
     super.initState();
-    // Initialize notification service and schedule manager
-    // _scheduleManager = TeacherScheduleManager(_notificationService);
-
-    // Start initialization sequence
-    _initializeApp();
-  }
-
-  Future<void> _initializeApp() async {
-    // Initialize notifications if requested
-    if (widget.requestFcm) {
-      await initNotifications();
-    }
     ref.read(classTimingProvider);
-    // Send a test notification to verify immediate notifications work
-    // await _notificationService.sendTestNotification();
-
-    // Clear any existing reminders and schedule new test reminder
-    // await _addReminder();
-
-    // Also schedule a test notification for 2 minutes from now
+    unawaited(_initializeNotifications());
   }
 
-  Future<void> initNotifications() async {
-    await _notificationService.initNotifications(ref);
+  Future<void> _initializeNotifications() async {
+    try {
+      await _notificationService.initNotifications(ref);
+    } on Exception catch (error) {
+      debugPrint('Notification setup failed: ${error.runtimeType}');
+      return;
+    }
+    if (!mounted) return;
 
-    // Update FCM token with server
-    await ref.read(authRepoProvider).updateFcm();
+    try {
+      if (widget.requestFcm) {
+        await ref.read(authRepoProvider).updateFcm();
+        return;
+      }
+
+      final profile = await ref.read(profileProvider.future);
+      if (mounted && (profile.fcmToken?.isEmpty ?? true)) {
+        await ref.read(authRepoProvider).updateFcm();
+      }
+    } on Exception catch (error) {
+      debugPrint('Notification registration failed: ${error.runtimeType}');
+    }
   }
 
   @override

@@ -88,6 +88,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'بريدك الإلكتروني غير صحيح، يرجى إدخال بريد إلكتروني صحيح';
 
   @override
+  String get serviceUnreachable => 'تعذّر الاتصال بخدمة الجدول الذكي.';
+
+  @override
+  String get serviceUnavailable => 'الخدمة غير متاحة مؤقتًا. حاول مرة أخرى.';
+
+  @override
+  String get requestTimedOut => 'استغرق الطلب وقتًا أطول من المتوقع.';
+
+  @override
   String get noInternet => 'لا يوجد اتصال بالإنترنت';
 
   @override

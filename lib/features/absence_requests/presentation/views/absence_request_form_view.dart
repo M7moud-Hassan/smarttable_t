@@ -97,7 +97,10 @@ class _AbsenceRequestFormViewState
             .showSnackbarError(message ?? context.locale.absenceRequestChanged);
         Navigator.pop(context);
       } else {
-        context.showSnackbarError(message ?? context.locale.errorMessage);
+        context.showSnackbarError(
+          message ?? context.locale.errorMessage,
+          illustration: requestErrorKind(error).asset,
+        );
       }
     } finally {
       if (mounted) setState(() => _saving = false);

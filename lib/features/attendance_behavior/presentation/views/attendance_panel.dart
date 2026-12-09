@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:smart_table_app/core/extensions/context_extensions.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
@@ -27,10 +28,10 @@ class AttendancePanel extends ConsumerWidget {
     if (state.loading && state.students.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (state.errorMessage != null && state.students.isEmpty) {
-      return FeatureLoadError(
-        message: state.errorMessage!,
-        onRetry: () => ref.read(attendanceBehaviorProvider.notifier).load(),
+    if (state.error != null && state.students.isEmpty) {
+      return CustomErrorWidget(
+        error: state.error,
+        onTap: () => ref.read(attendanceBehaviorProvider.notifier).load(),
       );
     }
     if (state.filters != null &&

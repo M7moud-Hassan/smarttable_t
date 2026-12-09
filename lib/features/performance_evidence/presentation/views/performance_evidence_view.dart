@@ -6,6 +6,7 @@ import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/core/widgets/app_button.dart';
 import 'package:smart_table_app/core/widgets/confirm_dialog_widget.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/pagination_grid_view.dart';
 import 'package:smart_table_app/features/performance_evidence/data/models/performance_evidence_model.dart';
 import 'package:smart_table_app/features/performance_evidence/presentation/views/add_performance_evidence_view.dart';
@@ -259,12 +260,10 @@ class PerformanceEvidenceView extends HookConsumerWidget {
         placeholder: (_, __) => const Center(
           child: CircularProgressIndicator(strokeWidth: 2),
         ),
-        errorWidget: (_, __, ___) => const Center(
-          child: Icon(
-            Icons.broken_image_outlined,
-            color: AppColors.primaryColor,
-            size: 48,
-          ),
+        errorWidget: (_, __, error) => CustomErrorWidget(
+          error: error,
+          compact: true,
+          onTap: null,
         ),
       );
     }

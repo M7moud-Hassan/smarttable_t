@@ -96,9 +96,7 @@ class _AdministrativeActionFormViewState
           },
           loading: () => const Center(child: LoadingWidget()),
           error: (error, _) => CustomErrorWidget(
-            error: error is Exception
-                ? exceptionHandler(context: context, exception: error)
-                : null,
+            error: error,
             onTap: () => ref.invalidate(
               administrativeActionDetailsProvider(_procedureKey),
             ),

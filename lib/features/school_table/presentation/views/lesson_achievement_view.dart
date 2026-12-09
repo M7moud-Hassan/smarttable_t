@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/core/utils/exceptions.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/app_button.dart';
 import 'package:smart_table_app/features/school_table/data/models/lesson_achievement_model.dart';
 import 'package:smart_table_app/features/school_table/data/models/lesson_model.dart';
@@ -124,7 +125,12 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
                 ),
               ] else if (_loadError != null) ...[
                 const SizedBox(height: 12),
-                _LoadErrorCard(onRetry: _loadExistingAchievement),
+                CustomErrorWidget(
+                  error: _loadError,
+                  fallbackMessage: 'تعذر التحقق من إنجاز الحصة المسجل.',
+                  compact: true,
+                  onTap: _loadExistingAchievement,
+                ),
               ] else if (_existingAchievement != null) ...[
                 const SizedBox(height: 12),
                 const _ExistingAchievementCard(),
@@ -337,7 +343,10 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
     final message = error is Exception
         ? exceptionHandler(context: context, exception: error)
         : null;
-    context.showSnackbarError(message ?? context.locale.errorMessage);
+    context.showSnackbarError(
+      message ?? context.locale.errorMessage,
+      illustration: requestErrorKind(error).asset,
+    );
   }
 
   Future<void> _confirmDelete() async {
@@ -391,7 +400,10 @@ class _LessonAchievementViewState extends ConsumerState<LessonAchievementView> {
     final message = error is Exception
         ? exceptionHandler(context: context, exception: error)
         : null;
-    context.showSnackbarError(message ?? context.locale.errorMessage);
+    context.showSnackbarError(
+      message ?? context.locale.errorMessage,
+      illustration: requestErrorKind(error).asset,
+    );
   }
 
   void _clearFields() {
@@ -437,35 +449,6 @@ class _ExistingAchievementCard extends StatelessWidget {
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LoadErrorCard extends StatelessWidget {
-  const _LoadErrorCard({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.red.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              'تعذر التحقق من إنجاز الحصة المسجل.',
-              style: TextStyle(color: Colors.red.shade700),
-            ),
-          ),
-          TextButton(onPressed: onRetry, child: const Text('إعادة المحاولة')),
         ],
       ),
     );

@@ -78,6 +78,7 @@ class _LandscabeTeacherTableViewState
               return fitScreen ? table : SingleChildScrollView(child: table);
             },
             error: (error, stackTrace) => CustomErrorWidget(
+              error: error,
               onTap: () => ref.invalidate(teacherTableProvider),
             ),
             loading: () => const Center(child: LoadingWidget()),

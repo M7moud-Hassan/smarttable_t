@@ -29,6 +29,7 @@ class AboutUsView extends ConsumerWidget {
             ),
             error: (error, stackTrace) => Center(
               child: CustomErrorWidget(
+                  error: error,
                   onTap: () => ref.invalidate(aboutUsProvider)),
             ),
             loading: () => const Center(child: LoadingWidget()),

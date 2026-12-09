@@ -421,7 +421,7 @@ class _SecureClassViewState extends ConsumerState<SecureClassView> {
         },
         error: (error, stackTrace) => Center(
           child: CustomErrorWidget(
-            error: error.toString(),
+            error: error,
             onTap: () => ref.invalidate(substitutesProvider(cellNumber)),
           ),
         ),

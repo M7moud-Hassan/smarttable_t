@@ -171,6 +171,7 @@ class ClassTimingView extends ConsumerWidget {
                     ],
                   ),
               error: (error, stackTrace) => CustomErrorWidget(
+                    error: error,
                     onTap: () => ref.invalidate(classTimingProvider),
                   ),
               loading: () => const LoadingWidget()),

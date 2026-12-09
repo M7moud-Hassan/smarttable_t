@@ -90,7 +90,7 @@ class _AbsenceRequestsViewState extends ConsumerState<AbsenceRequestsView> {
                 ),
                 loading: () => const LoadingWidget(),
                 error: (error, _) => CustomErrorWidget(
-                  error: _errorMessage(context, error),
+                  error: error,
                   onTap: () => ref.invalidate(provider),
                 ),
               ),
@@ -215,7 +215,7 @@ class _AbsenceRequestDetailsViewState
             ),
             loading: () => const LoadingWidget(),
             error: (error, _) => CustomErrorWidget(
-              error: _errorMessage(context, error),
+              error: error,
               onTap: () => ref.invalidate(provider),
             ),
           ),

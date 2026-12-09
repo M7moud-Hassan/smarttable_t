@@ -44,14 +44,47 @@ bool _containsInvalidTokenMessage(Object? value) {
       normalized.contains('token has expired');
 }
 
-String? exceptionHandler(
-    {required BuildContext context, Exception? exception}) {
-  if (exception is SocketException || exception is HandshakeException) {
-    return context.locale.noInternet;
-  } else if (exception is TimeoutException) {
-    return context.locale.slowInternet;
-  } else if (exception is ServerException) {
-    return exception.message;
-  }
-  return null;
+enum RequestErrorKind {
+  offline('offline'),
+  unreachable('unreachable'),
+  serverUnavailable('server'),
+  timeout('timeout'),
+  rejected('rejected'),
+  sessionExpired('session_expired');
+
+  const RequestErrorKind(this.assetName);
+
+  final String assetName;
+
+  String get asset => 'assets/png/error_$assetName.png';
+}
+
+class RequestException implements Exception {
+  const RequestException(this.kind);
+
+  final RequestErrorKind kind;
+}
+
+RequestErrorKind requestErrorKind(Object? error) => switch (error) {
+      RequestException(:final kind) => kind,
+      AuthenticationException() => RequestErrorKind.sessionExpired,
+      TimeoutException() => RequestErrorKind.timeout,
+      SocketException() || HandshakeException() => RequestErrorKind.unreachable,
+      _ => RequestErrorKind.rejected,
+    };
+
+String? exceptionHandler({
+  required BuildContext context,
+  Object? exception,
+}) {
+  final locale = context.locale;
+  return switch (requestErrorKind(exception)) {
+    RequestErrorKind.offline => locale.noInternet,
+    RequestErrorKind.unreachable => locale.serviceUnreachable,
+    RequestErrorKind.serverUnavailable => locale.serviceUnavailable,
+    RequestErrorKind.timeout => locale.requestTimedOut,
+    RequestErrorKind.sessionExpired => locale.sessionExpired,
+    RequestErrorKind.rejected =>
+      exception is ServerException ? exception.message : null,
+  };
 }

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:signature/signature.dart';
@@ -154,10 +155,10 @@ class _TeacherSignatureViewState extends ConsumerState<TeacherSignatureView> {
                                   imageUrl: url,
                                   fit: BoxFit.contain,
                                   placeholder: (context, url) => const LoadingWidget(),
-                                  errorWidget: (context, url, error) => const Icon(
-                                    Icons.broken_image_outlined,
-                                    size: 40,
-                                    color: Colors.grey,
+                                  errorWidget: (_, __, error) => CustomErrorWidget(
+                                    error: error,
+                                    compact: true,
+                                    onTap: null,
                                   ),
                                 ),
                               ),
@@ -213,10 +214,10 @@ class _TeacherSignatureViewState extends ConsumerState<TeacherSignatureView> {
                     alignment: Alignment.center,
                     child: const LoadingWidget(),
                   ),
-                  error: (_, __) => Container(
-                    height: 150,
-                    alignment: Alignment.center,
-                    child: Text(context.locale.errorMessage),
+                  error: (error, _) => CustomErrorWidget(
+                    error: error,
+                    compact: true,
+                    onTap: () => ref.invalidate(signatureProvider),
                   ),
                 ),
                 const SizedBox(height: 30),

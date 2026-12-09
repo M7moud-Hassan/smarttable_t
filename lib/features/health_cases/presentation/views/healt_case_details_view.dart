@@ -39,8 +39,9 @@ class HealthCaseDetailsView extends ConsumerWidget {
                     ),
                 itemCount: data.length);
           },
-          error: (_, __) => Center(
+          error: (error, _) => Center(
                   child: CustomErrorWidget(
+                error: error,
                 onTap: () => ref.invalidate(healthCasesDetailsProvider),
               )),
           loading: () => const Center(child: LoadingWidget())),

@@ -25,6 +25,9 @@
   "resetPasswordTitle": "Reset Password",
   "requiredFieldValidation": "This field is required",
   "emailValidation": "Invalid email, please enter a valid email address",
+  "serviceUnreachable": "Unable to reach Smart Table.",
+  "serviceUnavailable": "The service is temporarily unavailable. Please try again.",
+  "requestTimedOut": "The request took longer than expected.",
   "noInternet": "No internet connection",
   "slowInternet": "Your internet connection seems weak",
 "resetPasswordDesc": "Enter your email related to your account."

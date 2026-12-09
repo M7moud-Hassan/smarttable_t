@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
-import 'package:smart_table_app/core/utils/exceptions.dart';
 import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/loading_widget.dart';
 import 'package:smart_table_app/features/administrative_actions/data/models/administrative_action_model.dart';
@@ -38,9 +37,7 @@ class AdministrativeActionsView extends ConsumerWidget {
           ),
           loading: () => const Center(child: LoadingWidget()),
           error: (error, _) => CustomErrorWidget(
-            error: error is Exception
-                ? exceptionHandler(context: context, exception: error)
-                : null,
+            error: error,
             onTap: () => ref.invalidate(administrativeActionsProvider),
           ),
         ),

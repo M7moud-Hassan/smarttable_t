@@ -90,6 +90,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invalid email, please enter a valid email address';
 
   @override
+  String get serviceUnreachable => 'Unable to reach Smart Table.';
+
+  @override
+  String get serviceUnavailable =>
+      'The service is temporarily unavailable. Please try again.';
+
+  @override
+  String get requestTimedOut => 'The request took longer than expected.';
+
+  @override
   String get noInternet => 'No internet connection';
 
   @override

@@ -67,6 +67,7 @@ class ExamHallsView extends ConsumerWidget {
                                   );
                           },
                           error: (error, stackTrace) => CustomErrorWidget(
+                            error: error,
                             onTap: () => ref.invalidate(examHallsProvider),
                           ),
                           loading: () => const Center(child: LoadingWidget()),

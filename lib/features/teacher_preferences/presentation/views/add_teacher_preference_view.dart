@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_table_app/core/constants/app_colors.dart';
-import 'package:smart_table_app/core/utils/exceptions.dart';
 import 'package:smart_table_app/core/widgets/app_button.dart';
 import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/loading_widget.dart';
@@ -118,9 +117,7 @@ class _AddTeacherPreferenceViewState
                   },
                   loading: () => const Center(child: LoadingWidget()),
                   error: (error, _) => CustomErrorWidget(
-                    error: error is Exception
-                        ? exceptionHandler(context: context, exception: error)
-                        : null,
+                    error: error,
                     onTap: () => ref.invalidate(
                       teacherClassCoursesProvider(widget.classOption.id),
                     ),

@@ -78,41 +78,6 @@ class NoSearchResults extends StatelessWidget {
   }
 }
 
-class FeatureLoadError extends StatelessWidget {
-  const FeatureLoadError({
-    super.key,
-    required this.message,
-    required this.onRetry,
-  });
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.cloud_off_outlined,
-              size: 52,
-              color: AppColors.primaryColor,
-            ),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            OutlinedButton(
-                onPressed: onRetry, child: const Text('إعادة المحاولة')),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class FeatureEmptyState extends StatelessWidget {
   const FeatureEmptyState({super.key, required this.message});
 

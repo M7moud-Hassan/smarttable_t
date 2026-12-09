@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:smart_table_app/core/service/download_service.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/core/widgets/sliding_dropdown.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/models/attendance_behavior_models.dart';
 import 'package:smart_table_app/features/attendance_behavior/data/repositories/perseverance_repository.dart';
@@ -54,9 +55,9 @@ class _ReportFilterViewState extends ConsumerState<ReportFilterView> {
         appBar: const FeatureTitleAppBar(title: 'تصفية التقرير وتصديره'),
         body: asyncOptions.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => ReportError(
-            message: perseveranceErrorMessage(error),
-            onRetry: () => ref.invalidate(reportOptionsProvider),
+          error: (error, _) => CustomErrorWidget(
+            error: error,
+            onTap: () => ref.invalidate(reportOptionsProvider),
           ),
           data: _buildForm,
         ),
@@ -217,16 +218,10 @@ class _ReportFilterViewState extends ConsumerState<ReportFilterView> {
         options: [PerseveranceOption(value: '', label: 'جارٍ تحميل الطلاب...')],
         onChanged: null,
       ),
-      error: (_, __) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('تعذر تحميل قائمة الطلاب.'),
-          TextButton.icon(
-            onPressed: () => ref.invalidate(reportStudentsProvider(query)),
-            icon: const Icon(Icons.refresh),
-            label: const Text('إعادة المحاولة'),
-          ),
-        ],
+      error: (error, _) => CustomErrorWidget(
+        error: error,
+        compact: true,
+        onTap: () => ref.invalidate(reportStudentsProvider(query)),
       ),
       data: (items) {
         final options = <PerseveranceOption>[

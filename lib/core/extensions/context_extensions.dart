@@ -89,10 +89,11 @@ extension ContextExtensions<T> on BuildContext {
     );
   }
 
-  void showSnackbarError(String message) => _showSnackbar(
+  void showSnackbarError(String message, {String? illustration}) => _showSnackbar(
         message: message,
         backgroundColor: AppColors.error,
         icon: Icons.error_outline_rounded,
+        illustration: illustration,
       );
 
   void showSnackbarSuccess(String message) => _showSnackbar(
@@ -117,6 +118,7 @@ extension ContextExtensions<T> on BuildContext {
     required Color backgroundColor,
     required String message,
     required IconData icon,
+    String? illustration,
   }) {
     final messenger = ScaffoldMessenger.of(this);
     // Replace earlier feedback so stale messages do not queue up.
@@ -133,7 +135,9 @@ extension ContextExtensions<T> on BuildContext {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ExcludeSemantics(
-              child: Icon(icon, color: AppColors.surface, size: 22),
+              child: illustration == null
+                  ? Icon(icon, color: AppColors.surface, size: 22)
+                  : Image.asset(illustration, width: 26, height: 26),
             ),
             const SizedBox(width: 12),
             Expanded(

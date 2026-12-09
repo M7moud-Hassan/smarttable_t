@@ -7,15 +7,10 @@ import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/core/providers/providers.dart';
 import 'package:smart_table_app/core/service/app_update_service.dart';
-import 'package:smart_table_app/core/service/firebase_messaging_service.dart';
-import 'package:smart_table_app/core/utils/exceptions.dart';
-import 'package:smart_table_app/core/utils/token_storage.dart';
 import 'package:smart_table_app/core/widgets/app_update_dialog.dart';
 import 'package:smart_table_app/features/auth/presentation/views/login_view.dart';
 import 'package:smart_table_app/features/layout/views/main_layout_view.dart';
-import 'package:smart_table_app/features/profile/providers/profile_provider.dart';
 
-import '../../features/auth/data/repositories/auth_repo.dart';
 import '../../features/auth/providers/check_login_provider.dart';
 
 class SplashView extends ConsumerStatefulWidget {
@@ -139,20 +134,8 @@ class _SplashViewState extends ConsumerState<SplashView> {
     if (!mounted) return;
 
     if (loginState.hasValue && !firstRun && loginState.requireValue) {
-      try {
-        await FirebaseMessagingService().initNotifications(ref);
-        final profile = await ref.read(profileProvider.future);
-        if (profile.fcmToken == null || profile.fcmToken!.isEmpty) {
-          await ref.read(authRepoProvider).updateFcm();
-        }
-        if (!mounted) return;
-        context.pushAndRemoveWithoutTransition(const MainLayoutView());
-        return;
-      } on AuthenticationException {
-        await ref.read(tokenStorageProvider).deleteToken();
-      } on Exception {
-        // Continue to login when restoring the authenticated session fails.
-      }
+      context.pushAndRemoveWithoutTransition(const MainLayoutView());
+      return;
     }
 
     if (!mounted) return;

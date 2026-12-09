@@ -63,7 +63,7 @@ class WaitingClassesView extends ConsumerWidget {
                     },
                     error: (error, stackTrace) => Center(
                       child: CustomErrorWidget(
-                        error: error.toString(),
+                        error: error,
                         onTap: () => ref.invalidate(waitingClassProvider),
                       ),
                     ),
@@ -75,7 +75,10 @@ class WaitingClassesView extends ConsumerWidget {
           );
         },
         error: (error, stackTrace) => Center(
-          child: CustomErrorWidget(onTap: () => ref.invalidate(daysProvider)),
+          child: CustomErrorWidget(
+            error: error,
+            onTap: () => ref.invalidate(daysProvider),
+          ),
         ),
         loading: () => const Center(child: LoadingWidget()),
       ),

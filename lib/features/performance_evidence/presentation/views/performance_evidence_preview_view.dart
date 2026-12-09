@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:smart_table_app/core/constants/constants.dart';
 import 'package:smart_table_app/core/extensions/extensions.dart';
 import 'package:smart_table_app/core/views/pdf_viewer_view.dart';
+import 'package:smart_table_app/core/widgets/custom_error_widget.dart';
 import 'package:smart_table_app/features/performance_evidence/data/models/performance_evidence_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -80,10 +81,11 @@ class _ImagePreview extends StatelessWidget {
           placeholder: (_, __) => const CircularProgressIndicator(
             color: Colors.white,
           ),
-          errorWidget: (_, __, ___) => const _PreviewMessage(
-            icon: Icons.broken_image_outlined,
-            message: 'تعذر عرض الصورة',
+          errorWidget: (_, __, error) => CustomErrorWidget(
+            error: error,
+            fallbackMessage: 'تعذر عرض الصورة',
             foregroundColor: Colors.white,
+            onTap: null,
           ),
         ),
       ),
@@ -130,13 +132,11 @@ class _PreviewMessage extends StatelessWidget {
     required this.icon,
     required this.message,
     this.action,
-    this.foregroundColor = AppColors.primaryColor,
   });
 
   final IconData icon;
   final String message;
   final Widget? action;
-  final Color foregroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -146,13 +146,13 @@ class _PreviewMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 64, color: foregroundColor),
+            Icon(icon, size: 64, color: AppColors.primaryColor),
             const SizedBox(height: 16),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: foregroundColor,
+              style: const TextStyle(
+                color: AppColors.primaryColor,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),

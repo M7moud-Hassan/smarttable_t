@@ -42,8 +42,9 @@ class SocialCaseDetailsView extends ConsumerWidget {
                     ),
                 itemCount: data.length);
           },
-          error: (_, __) => Center(
+          error: (error, _) => Center(
                   child: CustomErrorWidget(
+                error: error,
                 onTap: () => ref.invalidate(socialCasesDetailsProvider),
               )),
           loading: () => const Center(child: LoadingWidget())),

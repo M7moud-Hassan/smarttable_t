@@ -63,7 +63,7 @@ class _AttendanceBehaviorViewState
         );
     if (!mounted || !widget.showFilterOnOpen) return;
     final state = ref.read(attendanceBehaviorProvider);
-    if (state.filters == null || state.errorMessage != null) return;
+    if (state.filters == null || state.error != null) return;
     await _showFilterSheet();
   }
 

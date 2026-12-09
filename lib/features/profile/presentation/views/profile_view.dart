@@ -305,6 +305,7 @@ class ProfileView extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomErrorWidget(
+                error: error,
                 onTap: () => ref.invalidate(profileProvider),
               ),
               const SizedBox(
